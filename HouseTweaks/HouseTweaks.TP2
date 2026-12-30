@@ -227,14 +227,14 @@ BEGIN ~House Tweaks: Low-level Charm spells e.g. Charm Person (or Mammal) no lon
 
 // charm type 1 (target turns hostile) -> 0 (neutral); dire charm (types 2/3) is left alone
 COPY_EXISTING_REGEXP GLOB ~^.+\.itm$~ ~override~
-  READ_ASCII 0x00 sig (8)
+  READ_ASCII 0x00 sig ELSE ~~ (8)
   PATCH_IF (~%sig%~ STR_EQ ~ITM V1  ~) BEGIN
     LPF ALTER_EFFECT INT_VAR silent = 1 match_opcode = 5 match_parameter2 = 1 parameter2 = 0 END
   END
 BUT_ONLY
 
 COPY_EXISTING_REGEXP GLOB ~^.+\.spl$~ ~override~
-  READ_ASCII 0x00 sig (8)
+  READ_ASCII 0x00 sig ELSE ~~ (8)
   PATCH_IF (~%sig%~ STR_EQ ~SPL V1  ~) BEGIN // IWD:EE ships a malformed #BONECIR.SPL
     LPF ALTER_EFFECT INT_VAR silent = 1 match_opcode = 5 match_parameter2 = 1 parameter2 = 0 END
   END
@@ -329,7 +329,7 @@ BEGIN ~No restrictions~ DESIGNATED 0042
 SUBCOMPONENT ~House Tweaks: Set Traps in Enemy Range~
 
 COPY_EXISTING_REGEXP GLOB ~^.+\.spl$~ ~override~
-  READ_ASCII 0x00 sig (8)
+  READ_ASCII 0x00 sig ELSE ~~ (8)
   PATCH_IF (~%sig%~ STR_EQ ~SPL V1  ~) BEGIN // IWD:EE ships a malformed #BONECIR.SPL
     LPF CLONE_EFFECT INT_VAR match_opcode = 252 insert_point = 0 opcode = 177 parameter1 = 0 parameter2 = 2 timing = 1 probability = 100 silent = 1 STR_VAR resource = C0TRAPE2 END
     LPF CLONE_EFFECT INT_VAR match_opcode = 252 insert_point = 0 opcode = 262 parameter1 = 0 parameter2 = 1 timing = 0 duration = 2 probability = 100 silent = 1 END
@@ -348,7 +348,7 @@ BEGIN ~Set Traps in enemy range if invisible, does not break stealth~ DESIGNATED
 SUBCOMPONENT ~House Tweaks: Set Traps in Enemy Range~
 
 COPY_EXISTING_REGEXP GLOB ~^.+\.spl$~ ~override~
-  READ_ASCII 0x00 sig (8)
+  READ_ASCII 0x00 sig ELSE ~~ (8)
   PATCH_IF (~%sig%~ STR_EQ ~SPL V1  ~) BEGIN
     SET sets_trap = 0
     READ_LONG  0x64 abilities_off

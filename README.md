@@ -127,7 +127,7 @@ SWORD AND SHIELD: Anyone can pick up a shield and get its basic protection bonus
 >
 >Proficient (1 slot): The wielder gains a -1 bonus to Armor Class and an additional -1 against missile weapons.
 >
->Specialized (2 slots): The wielder is no longer penalized and gains a further -1 bonus to Armor Class and an additional -2 against missile weapons.
+>Specialized (2 slots): The wielder is no longer penalized and gains a further -1 bonus to Armor Class and an additional -1 against missile weapons.
 >
 >Master (3 slots): The wielder gains a further -2 bonus to Armor Class and an additional -1 against missile weapons.
 >
@@ -145,9 +145,9 @@ SINGLE-WEAPON: This fighting style is for characters who do not wish to use a sh
 >
 >Specialized (2 slots): The wielder gains a +1 bonus to THAC0 and damage rolls, a further -1 bonus to Armor Class vs. melee attacks, Speed Factor, and a critical hit threat range of 18-20.
 >
->Master (3 slots): The wielder gains a further +1 bonus to THAC0, Speed Factor, and a critical hit threat range of 17-20.
+>Master (3 slots): The wielder gains a further +1 bonus to THAC0, Speed Factor, a further -1 bonus to Armor Class vs. melee weapons, and a critical hit threat range of 17-20.
 >
->High Master (4 slots): The wielder gains a further +1 bonus to THAC0, damage rolls and Speed Factor.
+>High Master (4 slots): The wielder gains a further +1 bonus to THAC0, damage rolls and Speed Factor, and a further -1 bonus to Armor Class vs. melee weapons.
 >
 >Grand Master (5 slots): The wielder gains a further +1 bonus to THAC0, damage rolls, Armor Class vs. melee weapons, Speed Factor and a critical hit threat range of 15-20.
 

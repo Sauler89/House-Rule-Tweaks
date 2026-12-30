@@ -227,7 +227,7 @@ COPY_EXISTING ~%MOD_FOLDER%/raceprof/C0PR#00.spl~ ~override/C0PR#LS3.SPL~
     LPF ALTER_EFFECT INT_VAR match_opcode = 326 parameter1 = 2 parameter2 = %prof_90% STR_VAR resource = C0PR#LS4 END
 
 COPY_EXISTING ~%MOD_FOLDER%/raceprof/C0PR#01.spl~ ~override/C0PR#LS4.SPL~
-    LPF ADD_SPELL_EFFECT INT_VAR insert_point = 0 opcode = 318 target = 1 parameter1 = IDS_OF_SYMBOL (~KIT~ ~FERALAN~) parameter2 = C0_KIT_CHECK timing = 0 duration = 1 STR_VAR resource = C0PR#LS3 END
+    LPF ADD_SPELL_EFFECT INT_VAR insert_point = 0 opcode = 318 target = 1 parameter1 = IDS_OF_SYMBOL (~KIT~ ~FERALAN~) parameter2 = C0_KIT_CHECK timing = 0 duration = 1 STR_VAR resource = C0PR#LS4 END
     LPF ALTER_EFFECT INT_VAR match_opcode = 233 parameter1 = 1 parameter2 = 65626 END
 
 /////////////////
@@ -247,7 +247,7 @@ COPY_EXISTING ~%MOD_FOLDER%/raceprof/C0PR#00.spl~ ~override/C0PR#SS3.SPL~
     LPF ALTER_EFFECT INT_VAR match_opcode = 326 parameter1 = 2 parameter2 = %prof_91% STR_VAR resource = C0PR#SS4 END
 
 COPY_EXISTING ~%MOD_FOLDER%/raceprof/C0PR#01.spl~ ~override/C0PR#SS4.SPL~
-    LPF ADD_SPELL_EFFECT INT_VAR insert_point = 0 opcode = 318 target = 1 parameter1 = IDS_OF_SYMBOL (~KIT~ ~FERALAN~) parameter2 = C0_KIT_CHECK timing = 0 duration = 1 STR_VAR resource = C0PR#SS3 END
+    LPF ADD_SPELL_EFFECT INT_VAR insert_point = 0 opcode = 318 target = 1 parameter1 = IDS_OF_SYMBOL (~KIT~ ~FERALAN~) parameter2 = C0_KIT_CHECK timing = 0 duration = 1 STR_VAR resource = C0PR#SS4 END
     LPF ALTER_EFFECT INT_VAR match_opcode = 233 parameter1 = 1 parameter2 = 65627 END
 
 /////////////////
@@ -268,9 +268,9 @@ COPY_EXISTING ~%MOD_FOLDER%/raceprof/C0PR#00.spl~ ~override/C0PR#LB3.SPL~
     LPF ALTER_EFFECT INT_VAR match_opcode = 326 parameter1 = 2 parameter2 = %prof_104% STR_VAR resource = C0PR#LB4 END
 
 COPY_EXISTING ~%MOD_FOLDER%/raceprof/C0PR#01.spl~ ~override/C0PR#LB4.SPL~
-    LPF ADD_SPELL_EFFECT INT_VAR insert_point = 0 opcode = 318 target = 1 parameter1 = IDS_OF_SYMBOL (~KIT~ ~BERSERKER~) parameter2 = C0_KIT_CHECK timing = 0 duration = 1 STR_VAR resource = C0PR#LB3 END
-    LPF ADD_SPELL_EFFECT INT_VAR insert_point = 0 opcode = 318 target = 1 parameter1 = IDS_OF_SYMBOL (~KIT~ ~KENSAI~) parameter2 = C0_KIT_CHECK timing = 0 duration = 1 STR_VAR resource = C0PR#LB3 END
-    LPF ADD_SPELL_EFFECT INT_VAR insert_point = 0 opcode = 318 target = 1 parameter1 = IDS_OF_SYMBOL (~KIT~ ~CAVALIER~) parameter2 = C0_KIT_CHECK timing = 0 duration = 1 STR_VAR resource = C0PR#LB3 END
+    LPF ADD_SPELL_EFFECT INT_VAR insert_point = 0 opcode = 318 target = 1 parameter1 = IDS_OF_SYMBOL (~KIT~ ~BERSERKER~) parameter2 = C0_KIT_CHECK timing = 0 duration = 1 STR_VAR resource = C0PR#LB4 END
+    LPF ADD_SPELL_EFFECT INT_VAR insert_point = 0 opcode = 318 target = 1 parameter1 = IDS_OF_SYMBOL (~KIT~ ~KENSAI~) parameter2 = C0_KIT_CHECK timing = 0 duration = 1 STR_VAR resource = C0PR#LB4 END
+    LPF ADD_SPELL_EFFECT INT_VAR insert_point = 0 opcode = 318 target = 1 parameter1 = IDS_OF_SYMBOL (~KIT~ ~CAVALIER~) parameter2 = C0_KIT_CHECK timing = 0 duration = 1 STR_VAR resource = C0PR#LB4 END
     LPF ALTER_EFFECT INT_VAR match_opcode = 233 parameter1 = 1 parameter2 = 65640 END
 
 /////////////////
@@ -291,9 +291,9 @@ COPY_EXISTING ~%MOD_FOLDER%/raceprof/C0PR#00.spl~ ~override/C0PR#SB3.SPL~
     LPF ALTER_EFFECT INT_VAR match_opcode = 326 parameter1 = 2 parameter2 = %prof_105% STR_VAR resource = C0PR#SB4 END
 
 COPY_EXISTING ~%MOD_FOLDER%/raceprof/C0PR#01.spl~ ~override/C0PR#SB4.SPL~
-    LPF ADD_SPELL_EFFECT INT_VAR insert_point = 0 opcode = 318 target = 1 parameter1 = IDS_OF_SYMBOL (~KIT~ ~BERSERKER~) parameter2 = C0_KIT_CHECK timing = 0 duration = 1 STR_VAR resource = C0PR#SB3 END
-    LPF ADD_SPELL_EFFECT INT_VAR insert_point = 0 opcode = 318 target = 1 parameter1 = IDS_OF_SYMBOL (~KIT~ ~KENSAI~) parameter2 = C0_KIT_CHECK timing = 0 duration = 1 STR_VAR resource = C0PR#SB3 END
-    LPF ADD_SPELL_EFFECT INT_VAR insert_point = 0 opcode = 318 target = 1 parameter1 = IDS_OF_SYMBOL (~KIT~ ~CAVALIER~) parameter2 = C0_KIT_CHECK timing = 0 duration = 1 STR_VAR resource = C0PR#SB3 END
+    LPF ADD_SPELL_EFFECT INT_VAR insert_point = 0 opcode = 318 target = 1 parameter1 = IDS_OF_SYMBOL (~KIT~ ~BERSERKER~) parameter2 = C0_KIT_CHECK timing = 0 duration = 1 STR_VAR resource = C0PR#SB4 END
+    LPF ADD_SPELL_EFFECT INT_VAR insert_point = 0 opcode = 318 target = 1 parameter1 = IDS_OF_SYMBOL (~KIT~ ~KENSAI~) parameter2 = C0_KIT_CHECK timing = 0 duration = 1 STR_VAR resource = C0PR#SB4 END
+    LPF ADD_SPELL_EFFECT INT_VAR insert_point = 0 opcode = 318 target = 1 parameter1 = IDS_OF_SYMBOL (~KIT~ ~CAVALIER~) parameter2 = C0_KIT_CHECK timing = 0 duration = 1 STR_VAR resource = C0PR#SB4 END
     LPF ALTER_EFFECT INT_VAR match_opcode = 233 parameter1 = 1 parameter2 = 65641 END
 
 /////////////////
@@ -313,7 +313,7 @@ COPY_EXISTING ~%MOD_FOLDER%/raceprof/C0PR#00.spl~ ~override/C0PR#AX3.SPL~
     LPF ALTER_EFFECT INT_VAR match_opcode = 326 parameter1 = 2 parameter2 = %prof_92% STR_VAR resource = C0PR#AX4 END
 
 COPY_EXISTING ~%MOD_FOLDER%/raceprof/C0PR#01.spl~ ~override/C0PR#AX4.SPL~
-    LPF ADD_SPELL_EFFECT INT_VAR insert_point = 0 opcode = 318 target = 1 parameter1 = IDS_OF_SYMBOL (~KIT~ ~FERALAN~) parameter2 = C0_KIT_CHECK timing = 0 duration = 1 STR_VAR resource = C0PR#AX3 END
+    LPF ADD_SPELL_EFFECT INT_VAR insert_point = 0 opcode = 318 target = 1 parameter1 = IDS_OF_SYMBOL (~KIT~ ~FERALAN~) parameter2 = C0_KIT_CHECK timing = 0 duration = 1 STR_VAR resource = C0PR#AX4 END
     LPF ALTER_EFFECT INT_VAR match_opcode = 233 parameter1 = 1 parameter2 = 65628 END
 
 /////////////////
@@ -333,7 +333,7 @@ COPY_EXISTING ~%MOD_FOLDER%/raceprof/C0PR#00.spl~ ~override/C0PR#HM3.SPL~
     LPF ALTER_EFFECT INT_VAR match_opcode = 326 parameter1 = 2 parameter2 = %prof_97% STR_VAR resource = C0PR#HM4 END
 
 COPY_EXISTING ~%MOD_FOLDER%/raceprof/C0PR#01.spl~ ~override/C0PR#HM4.SPL~
-    LPF ADD_SPELL_EFFECT INT_VAR insert_point = 0 opcode = 318 target = 1 parameter1 = IDS_OF_SYMBOL (~KIT~ ~FERALAN~) parameter2 = C0_KIT_CHECK timing = 0 duration = 1 STR_VAR resource = C0PR#HM3 END
+    LPF ADD_SPELL_EFFECT INT_VAR insert_point = 0 opcode = 318 target = 1 parameter1 = IDS_OF_SYMBOL (~KIT~ ~FERALAN~) parameter2 = C0_KIT_CHECK timing = 0 duration = 1 STR_VAR resource = C0PR#HM4 END
     LPF ALTER_EFFECT INT_VAR match_opcode = 233 parameter1 = 1 parameter2 = 65633 END
 
 /////////////////
@@ -353,7 +353,7 @@ COPY_EXISTING ~%MOD_FOLDER%/raceprof/C0PR#00.spl~ ~override/C0PR#DG3.SPL~
     LPF ALTER_EFFECT INT_VAR match_opcode = 326 parameter1 = 2 parameter2 = %prof_96% STR_VAR resource = C0PR#DG4 END
 
 COPY_EXISTING ~%MOD_FOLDER%/raceprof/C0PR#01.spl~ ~override/C0PR#DG4.SPL~
-    LPF ADD_SPELL_EFFECT INT_VAR insert_point = 0 opcode = 318 target = 1 parameter1 = IDS_OF_SYMBOL (~KIT~ ~FERALAN~) parameter2 = C0_KIT_CHECK timing = 0 duration = 1 STR_VAR resource = C0PR#DG3 END
+    LPF ADD_SPELL_EFFECT INT_VAR insert_point = 0 opcode = 318 target = 1 parameter1 = IDS_OF_SYMBOL (~KIT~ ~FERALAN~) parameter2 = C0_KIT_CHECK timing = 0 duration = 1 STR_VAR resource = C0PR#DG4 END
     LPF ALTER_EFFECT INT_VAR match_opcode = 233 parameter1 = 1 parameter2 = 65632 END
 
 /////////////////
@@ -374,9 +374,9 @@ COPY_EXISTING ~%MOD_FOLDER%/raceprof/C0PR#00.spl~ ~override/C0PR#DT3.SPL~
     LPF ALTER_EFFECT INT_VAR match_opcode = 326 parameter1 = 2 parameter2 = %prof_106% STR_VAR resource = C0PR#DT4 END
 
 COPY_EXISTING ~%MOD_FOLDER%/raceprof/C0PR#01.spl~ ~override/C0PR#DT4.SPL~
-    LPF ADD_SPELL_EFFECT INT_VAR insert_point = 0 opcode = 318 target = 1 parameter1 = IDS_OF_SYMBOL (~KIT~ ~BERSERKER~) parameter2 = C0_KIT_CHECK timing = 0 duration = 1 STR_VAR resource = C0PR#DT3 END
-    LPF ADD_SPELL_EFFECT INT_VAR insert_point = 0 opcode = 318 target = 1 parameter1 = IDS_OF_SYMBOL (~KIT~ ~KENSAI~) parameter2 = C0_KIT_CHECK timing = 0 duration = 1 STR_VAR resource = C0PR#DT3 END
-    LPF ADD_SPELL_EFFECT INT_VAR insert_point = 0 opcode = 318 target = 1 parameter1 = IDS_OF_SYMBOL (~KIT~ ~CAVALIER~) parameter2 = C0_KIT_CHECK timing = 0 duration = 1 STR_VAR resource = C0PR#DT3 END
+    LPF ADD_SPELL_EFFECT INT_VAR insert_point = 0 opcode = 318 target = 1 parameter1 = IDS_OF_SYMBOL (~KIT~ ~BERSERKER~) parameter2 = C0_KIT_CHECK timing = 0 duration = 1 STR_VAR resource = C0PR#DT4 END
+    LPF ADD_SPELL_EFFECT INT_VAR insert_point = 0 opcode = 318 target = 1 parameter1 = IDS_OF_SYMBOL (~KIT~ ~KENSAI~) parameter2 = C0_KIT_CHECK timing = 0 duration = 1 STR_VAR resource = C0PR#DT4 END
+    LPF ADD_SPELL_EFFECT INT_VAR insert_point = 0 opcode = 318 target = 1 parameter1 = IDS_OF_SYMBOL (~KIT~ ~CAVALIER~) parameter2 = C0_KIT_CHECK timing = 0 duration = 1 STR_VAR resource = C0PR#DT4 END
     LPF ALTER_EFFECT INT_VAR match_opcode = 233 parameter1 = 1 parameter2 = 65642 END
 
 /////////////////
@@ -397,9 +397,9 @@ COPY_EXISTING ~%MOD_FOLDER%/raceprof/C0PR#00.spl~ ~override/C0PR#SL3.SPL~
     LPF ALTER_EFFECT INT_VAR match_opcode = 326 parameter1 = 2 parameter2 = %prof_107% STR_VAR resource = C0PR#SL4 END
 
 COPY_EXISTING ~%MOD_FOLDER%/raceprof/C0PR#01.spl~ ~override/C0PR#SL4.SPL~
-    LPF ADD_SPELL_EFFECT INT_VAR insert_point = 0 opcode = 318 target = 1 parameter1 = IDS_OF_SYMBOL (~KIT~ ~BERSERKER~) parameter2 = C0_KIT_CHECK timing = 0 duration = 1 STR_VAR resource = C0PR#SL3 END
-    LPF ADD_SPELL_EFFECT INT_VAR insert_point = 0 opcode = 318 target = 1 parameter1 = IDS_OF_SYMBOL (~KIT~ ~KENSAI~) parameter2 = C0_KIT_CHECK timing = 0 duration = 1 STR_VAR resource = C0PR#SL3 END
-    LPF ADD_SPELL_EFFECT INT_VAR insert_point = 0 opcode = 318 target = 1 parameter1 = IDS_OF_SYMBOL (~KIT~ ~CAVALIER~) parameter2 = C0_KIT_CHECK timing = 0 duration = 1 STR_VAR resource = C0PR#SL3 END
+    LPF ADD_SPELL_EFFECT INT_VAR insert_point = 0 opcode = 318 target = 1 parameter1 = IDS_OF_SYMBOL (~KIT~ ~BERSERKER~) parameter2 = C0_KIT_CHECK timing = 0 duration = 1 STR_VAR resource = C0PR#SL4 END
+    LPF ADD_SPELL_EFFECT INT_VAR insert_point = 0 opcode = 318 target = 1 parameter1 = IDS_OF_SYMBOL (~KIT~ ~KENSAI~) parameter2 = C0_KIT_CHECK timing = 0 duration = 1 STR_VAR resource = C0PR#SL4 END
+    LPF ADD_SPELL_EFFECT INT_VAR insert_point = 0 opcode = 318 target = 1 parameter1 = IDS_OF_SYMBOL (~KIT~ ~CAVALIER~) parameter2 = C0_KIT_CHECK timing = 0 duration = 1 STR_VAR resource = C0PR#SL4 END
     LPF ALTER_EFFECT INT_VAR match_opcode = 233 parameter1 = 1 parameter2 = 65643 END
 
 
@@ -417,7 +417,7 @@ COPY_EXISTING ~c0_charbase_temporary.cre~ ~OVERRIDE~
    LPF ADD_CRE_EFFECT INT_VAR opcode = 326 power = 100 parameter1 = (IDS_OF_SYMBOL (~RACE~ ~HALFLING~)) parameter2 = 104 target = 1 timing = 4 duration = 1 STR_VAR resource = C0PR#SL END
 
 COPY_EXISTING_REGEXP GLOB ~^.+\.cre$~ ~override~ 
-   READ_BYTE	0x272 race
+   READ_BYTE	0x272 race ELSE 0
 	PATCH_IF (race = 2) BEGIN
    LPF ADD_CRE_EFFECT INT_VAR opcode = 326 power = 100 parameter1 = (IDS_OF_SYMBOL (~RACE~ ~ELF~)) parameter2 = 104 target = 1 timing = 1 duration = 1 STR_VAR resource = C0PR#LS END
    LPF ADD_CRE_EFFECT INT_VAR opcode = 326 power = 100 parameter1 = (IDS_OF_SYMBOL (~RACE~ ~ELF~)) parameter2 = 104 target = 1 timing = 1 duration = 1 STR_VAR resource = C0PR#SS END
@@ -436,7 +436,7 @@ COPY_EXISTING_REGEXP GLOB ~^.+\.cre$~ ~override~
       BUT_ONLY
 
 COPY_EXISTING_REGEXP GLOB ~.+\.CRE~ ~override~
-      READ_ASCII DEATHVAR "dv" (32) NULL
+      READ_ASCII DEATHVAR "dv" ELSE ~~ (32) NULL
       PATCH_IF (~%dv%~ STR_EQ ~VICONIA~) BEGIN
 		  LPF DELETE_EFFECT STR_VAR match_resource = C0PR#LS END
 		  LPF DELETE_EFFECT STR_VAR match_resource = C0PR#SS END
@@ -450,7 +450,7 @@ COPY_EXISTING_REGEXP GLOB ~.+\.CRE~ ~override~
       BUT_ONLY
 	  
 COPY_EXISTING_REGEXP GLOB ~.+\.CRE~ ~override~
-      READ_ASCII DEATHVAR "dv" (32) NULL
+      READ_ASCII DEATHVAR "dv" ELSE ~~ (32) NULL
       PATCH_IF (~%dv%~ STR_EQ ~C0KVEL~) BEGIN
 		  LPF DELETE_EFFECT STR_VAR match_resource = C0PR#LS END
 		  LPF DELETE_EFFECT STR_VAR match_resource = C0PR#SS END
@@ -496,7 +496,7 @@ COPY_EXISTING ~C0PR#SL.SPL~ ~OVERRIDE~
     LPF ADD_SPELL_EFFECT INT_VAR opcode = 401 target = 1 timing = 9 special = IDS_OF_SYMBOL (~STATS~ ~C0_PROFICIENCYSLING~) parameter1 = 1 parameter2 = 1 END
 
 COPY_EXISTING_REGEXP GLOB ~.+\.CRE~ ~override~
-      READ_ASCII DEATHVAR "dv" (32) NULL
+      READ_ASCII DEATHVAR "dv" ELSE ~~ (32) NULL
       PATCH_IF (~%dv%~ STR_EQ ~VICONIA~) BEGIN
       LPF ADD_CRE_EFFECT INT_VAR opcode = 401 target = 1 timing = 9 special = IDS_OF_SYMBOL (~STATS~ ~C0_PROFICIENCYDART~) parameter1 = 1 parameter2 = 1 END
       LPF ADD_CRE_EFFECT INT_VAR opcode = 401 target = 1 timing = 9 special = IDS_OF_SYMBOL (~STATS~ ~C0_PROFICIENCYDAGGER~) parameter1 = 1 parameter2 = 1 END
@@ -506,7 +506,7 @@ COPY_EXISTING_REGEXP GLOB ~.+\.CRE~ ~override~
       BUT_ONLY
 	  
 COPY_EXISTING_REGEXP GLOB ~.+\.CRE~ ~override~
-      READ_ASCII DEATHVAR "dv" (32) NULL
+      READ_ASCII DEATHVAR "dv" ELSE ~~ (32) NULL
       PATCH_IF (~%dv%~ STR_EQ ~C0KVEL~) BEGIN
       LPF ADD_CRE_EFFECT INT_VAR opcode = 401 target = 1 timing = 9 special = IDS_OF_SYMBOL (~STATS~ ~C0_PROFICIENCYDART~) parameter1 = 1 parameter2 = 1 END
       LPF ADD_CRE_EFFECT INT_VAR opcode = 401 target = 1 timing = 9 special = IDS_OF_SYMBOL (~STATS~ ~C0_PROFICIENCYDAGGER~) parameter1 = 1 parameter2 = 1 END

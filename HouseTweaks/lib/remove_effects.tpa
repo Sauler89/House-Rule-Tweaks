@@ -1,7 +1,7 @@
 // Removes persistent body glows (opcode 9) from long-duration, non-hostile spells
 // that already show a portrait icon. Weapon glows are kept.
 COPY_EXISTING_REGEXP GLOB ~^.+\.spl$~ ~override~
-  READ_ASCII 0x00 sig (8)
+  READ_ASCII 0x00 sig ELSE ~~ (8)
   PATCH_IF (~%sig%~ STR_EQ ~SPL V1  ~) BEGIN // avoid crashing on malformed spells
     READ_BYTE 0x19 hostile
     PATCH_IF ((hostile BAND 0b00000100) = 0b00000000) BEGIN

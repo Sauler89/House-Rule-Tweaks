@@ -119,7 +119,7 @@ COPY_EXISTING ~KITLIST.2DA~ ~override~
 BUT_ONLY
 
 COPY_EXISTING_REGEXP GLOB ~^.+\.cre$~ ~override~ 
-   READ_BYTE	0x273 class
+   READ_BYTE	0x273 class ELSE 0
    // all player classes: warriors too, now that WSPATCK.2DA no longer gives them attacks by level
    PATCH_IF ((class >= 1) AND (class <= 21)) BEGIN
    LPF ADD_CRE_EFFECT INT_VAR opcode = 326 target = 1 timing = 1 STR_VAR resource = C0APR__ END
@@ -127,7 +127,7 @@ COPY_EXISTING_REGEXP GLOB ~^.+\.cre$~ ~override~
       BUT_ONLY
 	  
 COPY_EXISTING_REGEXP GLOB ~^.+\.itm$~ ~override~
-  READ_ASCII 0x00 sig (8)
+  READ_ASCII 0x00 sig ELSE ~~ (8)
   PATCH_IF (~%sig%~ STR_EQ ~ITM V1  ~) BEGIN
     // temporary cumulative THAC0 bonuses become "attack roll" bonuses, so that they do not grant attacks
     PATCH_FOR_EACH effect_timing IN 0 2 3 5 6 8 10 BEGIN
@@ -137,7 +137,7 @@ COPY_EXISTING_REGEXP GLOB ~^.+\.itm$~ ~override~
 BUT_ONLY
 
 COPY_EXISTING_REGEXP GLOB ~^.+\.spl$~ ~override~
-  READ_ASCII 0x00 sig (8)
+  READ_ASCII 0x00 sig ELSE ~~ (8)
   PATCH_IF (~%sig%~ STR_EQ ~SPL V1  ~) BEGIN // IWD:EE ships a malformed #BONECIR.SPL
     // temporary cumulative THAC0 bonuses become "attack roll" bonuses, so that they do not grant attacks
     PATCH_FOR_EACH effect_timing IN 0 2 3 5 6 8 10 BEGIN

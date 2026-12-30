@@ -22,7 +22,7 @@ END
       ACTION_IF ("dorn" = 1) THEN BEGIN
 		COPY_EXISTING_REGEXP ~dorn.*.cre~ ~override~
 		WRITE_BYTE 0x23c 17 // dexterity
-		WRITE_BYTE 0x23d 16 // charisma
+		WRITE_BYTE 0x23d 16 // constitution
       END
       ACTION_IF ("dorn" = 2) THEN BEGIN
       END

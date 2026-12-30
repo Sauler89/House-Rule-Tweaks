@@ -10,6 +10,7 @@ Based on upstream `2a9bdef` (2026-05-30). Component numbers are unchanged.
 - **#18, #19, #21**: now available on EET (upstream issue #7, PRs #8 and #10).
 - **#31 Charm**: only duplicated the effect; charms are now really neutral (type 1 -> 0). Dire charm is untouched.
 - **#46 Rest on Travel**: `ONE_HOUR` is not defined in IWD:EE, so the script was never added; a duplicated block is gone.
+- **#3, #6, #7, #31, #42, #43, #51**: an empty .cre, .itm or .spl left in override by another mod no longer stops the installation.
 - **#48**: asks for EEex instead of "installing" nothing without it.
 
 ### Wrong results
@@ -17,7 +18,7 @@ Based on upstream `2a9bdef` (2026-05-30). Component numbers are unchanged.
 - **#2 Shapeshifting**: on IWD:EE druids never received Wild Shape and avengers lost their own forms for nothing, because the game uses other abilities: winter wolf, boring beetle and polar bear are now replaced by three uses of it; wolf bites cast the shapeshift spell on the target instead of the knockdown (restored from v1.2); bear hug damage added where `OHRHUG` is missing (IWD:EE); water elemental 30% instead of 100% missile resistance; earth elemental strength bonus starts at level 15; no longer copies every .2da of the game to override.
 - **#3 Racial Bonuses**: gnomes get the documented +10% Find Traps (was +20%); with the Artisan's Kitpack multi-class humans the description no longer says that humans may not multi-class.
 - **#4 Proficiencies**: single-class clerics, cleric/mages and cleric/thieves get one slot in crossbows, as in their other weapons (was two, but one for their kits); existing higher values are never lowered. With EEex, sorcerers can use the weapons of mages.
-- **#6 Racial Proficiency** (with #4 and EEex): shortbow proficiency was given by the short sword spell.
+- **#6 Racial Proficiency**: elven, dwarven and halfling archers, berserkers, kensai and cavaliers received a second point in weapons their kit cannot specialize in, because the check pointed to the wrong spell; with #4 and EEex, shortbow proficiency was given by the short sword spell.
 - **#7 Attacks Per Round**: warriors, monks and multi-classed creatures lost their attacks by level without getting the THAC0-based ones; shamans were missing; references to deleted spells removed.
 - **#8 / #108 Backstab**: Assassination gave +2 to the multiplier with #8 and kept the -2 with #108 (inverted condition).
 - **#1, #22**: golem description; rows for orcs, goblins and swords were never added; races with a different meaning in IWD:EE are skipped there.
@@ -37,4 +38,5 @@ Based on upstream `2a9bdef` (2026-05-30). Component numbers are unchanged.
 - **#51 Persistent Visuals**: only removes glows from spells where they last at least 300 seconds.
 
 ### Documentation
+- #5 weapon style descriptions, in game and in the README, match the bonuses really given.
 - README: spell slot tables and weapon style numbers match the files; the removed Warrior HLAs component is no longer listed.
