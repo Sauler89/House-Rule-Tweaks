@@ -26,5 +26,5 @@ THEN
   RESPONSE #100
 	SetGlobal("C0ElgeaReward","GLOBAL",1)
 	CreateCreatureObjectOffset("c0welthr",Player1,[100.100])
-	ActionOverride("welther",Dialogue(Player1)
+	ActionOverride("C0WELTHR",Dialogue(Player1))
 END

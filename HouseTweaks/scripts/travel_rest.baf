@@ -2,7 +2,7 @@ IF
     PartyRested()
 THEN
     RESPONSE #100
-        SetGlobalTimer("TravelRestTimer","GLOBAL",ONE_HOUR)
+        SetGlobalTimer("TravelRestTimer","GLOBAL",300)
         Continue()
 END
 
@@ -11,16 +11,7 @@ IF
 THEN
     RESPONSE #100
         ActionOverride(Player1,ApplySpellRES("c0rest_t",Player1))  // No such index
-        SetGlobalTimer("TravelRestTimer","GLOBAL",ONE_HOUR)
-        Continue()
-END
-
-IF
-    GlobalTimerExpired("TravelRestTimer","GLOBAL")
-THEN
-    RESPONSE #100
-        ActionOverride(Player1,ApplySpellRES("c0rest_t",Player1))  // No such index
-        SetGlobalTimer("TravelRestTimer","GLOBAL",ONE_HOUR)
+        SetGlobalTimer("TravelRestTimer","GLOBAL",300)
         Continue()
 END
 
@@ -28,6 +19,6 @@ IF
     !GlobalTimerExpired("TravelRestTimer","GLOBAL")
 THEN
     RESPONSE #100
-        SetGlobalTimer("TravelRestTimer","GLOBAL",ONE_HOUR)
+        SetGlobalTimer("TravelRestTimer","GLOBAL",300)
         Continue()
 END

@@ -49,11 +49,11 @@ LPF ALTER_EFFECT INT_VAR match_opcode = 326 parameter2 = C0HT_THAC0_LTEQUALS END
 ///////////////////////////////////////////////////////////////////////////
 
 ACTION_IF !(FILE_EXISTS_IN_GAME ~CLABMA01.2DA~) BEGIN
-	COPY ~%MOD_FOLDER%/2da/blankclab.2DA~ ~override/CLABMA01.2DA~
+	COPY ~%MOD_FOLDER%/eeex/2da/blankclab.2da~ ~override/CLABMA01.2DA~
 END
 
 ACTION_IF !(FILE_EXISTS_IN_GAME ~CLABSO01.2DA~) BEGIN
-	COPY ~%MOD_FOLDER%/2da/blankclab.2DA~ ~override/CLABSO01.2DA~
+	COPY ~%MOD_FOLDER%/eeex/2da/blankclab.2da~ ~override/CLABSO01.2DA~
 END
 
 ACTION_IF NOT FILE_EXISTS_IN_GAME ~CLABMA02.2DA~ BEGIN
@@ -88,199 +88,63 @@ ACTION_IF NOT FILE_EXISTS_IN_GAME ~CLABMA09.2DA~ BEGIN
 COPY_EXISTING ~CLABMA01.2DA~ ~OVERRIDE/CLABMA09.2DA~
 END
 
-ACTION_FOR_EACH base_clab IN clabba01 clabdr01 clabfi01 clabmo01 clabpa01 clabpr01 clabrn01 clabth01 clabma01 clabso01 BEGIN
-COPY_EXISTING ~%base_clab%.2DA~ OVERRIDE
-  // Borrowed from Rogue Rebalancing
+// Every class and kit gets the THAC0-based bonus. C0APF_1 and C0APF_2 belong to
+// older versions of this component and no longer exist: only remove them.
+DEFINE_PATCH_FUNCTION HT_THAC0_APR BEGIN
   REPLACE_TEXTUALLY ~AP_C0APR__~ ~****      ~
-        LPF set_clab_2da_entries INT_VAR f_MinLevel = 1 f_Increment = 1 STR_VAR f_Entry = AP_C0APR__ END
-  PRETTY_PRINT_2DA
-END
-
-ACTION_FOR_EACH war_clab IN clabfi01 clabmo01 clabpa01 clabrn01 BEGIN
-COPY_EXISTING ~%war_clab%.2DA~ OVERRIDE
-  // Borrowed from Rogue Rebalancing
   REPLACE_TEXTUALLY ~AP_C0APF_1~ ~****      ~
   REPLACE_TEXTUALLY ~AP_C0APF_2~ ~****      ~
-        LPF set_clab_2da_entries INT_VAR f_MinLevel = 7 STR_VAR f_Entry = AP_C0APF_1 END 
-        LPF set_clab_2da_entries INT_VAR f_MinLevel = 13 STR_VAR f_Entry = AP_C0APF_2 END 
+  LPF set_clab_2da_entries INT_VAR f_MinLevel = 1 f_Increment = 1 STR_VAR f_Entry = AP_C0APR__ END
   PRETTY_PRINT_2DA
 END
 
-COPY_EXISTING ~KITLIST.2DA~ ~override~
-  READ_2DA_ENTRIES_NOW ~fig_kitlist~ 10
-  FOR (row = 1; row < fig_kitlist; row += 1) BEGIN
-  READ_2DA_ENTRY_FORMER ~fig_kitlist~ row 5 kit_clab
-  READ_2DA_ENTRY_FORMER ~fig_kitlist~ row 1 kit_label
-  READ_2DA_ENTRY_FORMER ~fig_kitlist~ row 8 kit_class
-  
-    PATCH_IF FILE_EXISTS_IN_GAME ~%kit_clab%.2da~ BEGIN
-      INNER_ACTION BEGIN
-      COPY_EXISTING ~%kit_clab%.2DA~ override
-        REPLACE_TEXTUALLY ~AP_C0APR__~ ~****      ~
-        LPF set_clab_2da_entries INT_VAR f_MinLevel = 1 f_Increment = 1 STR_VAR f_Entry = AP_C0APR__ END 
-        PRETTY_PRINT_2DA
-      BUT_ONLY
-      END
-  END
-  
-PATCH_IF (kit_class = 2) OR (kit_class = 6) OR (kit_class = 12) OR (kit_class = 20) BEGIN
-    PATCH_IF FILE_EXISTS_IN_GAME ~%kit_clab%.2da~ BEGIN
-      INNER_ACTION BEGIN
-      COPY_EXISTING ~%kit_clab%.2DA~ override
-        REPLACE_TEXTUALLY ~AP_C0APF_1~ ~****      ~
-        REPLACE_TEXTUALLY ~AP_C0APF_2~ ~****      ~
-        LPF set_clab_2da_entries INT_VAR f_MinLevel = 7 STR_VAR f_Entry = AP_C0APF_1 END 
-        LPF set_clab_2da_entries INT_VAR f_MinLevel = 13 STR_VAR f_Entry = AP_C0APF_2 END 
-        PRETTY_PRINT_2DA
-      BUT_ONLY
-      END
-  END
-END
-  
-  END
-  
-COPY_EXISTING ~KITLIST.2DA~ ~override~
-  READ_2DA_ENTRIES_NOW ~fig_kitlist~ 10
-  FOR (row = 1; row < fig_kitlist; row += 1) BEGIN
-  READ_2DA_ENTRY_FORMER ~fig_kitlist~ row 5 kit_clab
-  READ_2DA_ENTRY_FORMER ~fig_kitlist~ row 1 kit_label
-  READ_2DA_ENTRY_FORMER ~fig_kitlist~ row 8 kit_class
-  
-    PATCH_IF FILE_EXISTS_IN_GAME ~%kit_clab%.2da~ BEGIN
-      INNER_ACTION BEGIN
-      COPY_EXISTING ~%kit_clab%.2DA~ override
-        REPLACE_TEXTUALLY ~AP_C0APR__~ ~****      ~
-        LPF set_clab_2da_entries INT_VAR f_MinLevel = 1 f_Increment = 1 STR_VAR f_Entry = AP_C0APR__ END 
-        PRETTY_PRINT_2DA
-      END
+ACTION_FOR_EACH base_clab IN clabba01 clabdr01 clabfi01 clabmo01 clabpa01 clabpr01 clabrn01 clabth01 clabma01 clabso01 clabsh01 BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%base_clab%.2da~ BEGIN
+    COPY_EXISTING ~%base_clab%.2da~ ~override~
+      LPF HT_THAC0_APR END
   END
 END
 
+COPY_EXISTING ~KITLIST.2DA~ ~override~
+  READ_2DA_ENTRIES_NOW ~fig_kitlist~ 10
+  FOR (row = 1; row < fig_kitlist; row += 1) BEGIN
+    READ_2DA_ENTRY_FORMER ~fig_kitlist~ row 5 kit_clab
+    PATCH_IF FILE_EXISTS_IN_GAME ~%kit_clab%.2da~ BEGIN
+      INNER_ACTION BEGIN
+        COPY_EXISTING ~%kit_clab%.2da~ ~override~
+          LPF HT_THAC0_APR END
+      END
+    END
+  END
+BUT_ONLY
 
 COPY_EXISTING_REGEXP GLOB ~^.+\.cre$~ ~override~ 
    READ_BYTE	0x273 class
-   PATCH_IF ((class = 1) OR (class = 3) OR (class = 4) OR (class = 5) OR (class = 11) OR (class = 13) OR (class = 14) OR (class = 15) OR (class = 19) OR (class = 21)) BEGIN
-   LPF ADD_CRE_EFFECT INT_VAR opcode = 326 target = 1 STR_VAR resource = C0APR__ END
+   // all player classes: warriors too, now that WSPATCK.2DA no longer gives them attacks by level
+   PATCH_IF ((class >= 1) AND (class <= 21)) BEGIN
+   LPF ADD_CRE_EFFECT INT_VAR opcode = 326 target = 1 timing = 1 STR_VAR resource = C0APR__ END
    END
       BUT_ONLY
 	  
-COPY_EXISTING_REGEXP GLOB ~^.+\.itm$~ ~override~ 
-   LPF ALTER_EFFECT
-      INT_VAR
-      silent = 1
-      match_opcode = 54
-      match_parameter2 = 0
-      match_timing = 0
-      opcode = 278
-   END
-   LPF ALTER_EFFECT
-      INT_VAR
-      silent = 1
-      match_opcode = 54
-      match_parameter2 = 0
-      match_timing = 2
-      opcode = 278
-   END
-   LPF ALTER_EFFECT
-      INT_VAR
-      silent = 1
-      match_opcode = 54
-      match_parameter2 = 0
-      match_timing = 3
-      opcode = 278
-   END
-   LPF ALTER_EFFECT
-      INT_VAR
-      silent = 1
-      match_opcode = 54
-      match_parameter2 = 0
-      match_timing = 5
-      opcode = 278
-   END
-   LPF ALTER_EFFECT
-      INT_VAR
-      silent = 1
-      match_opcode = 54
-      match_parameter2 = 0
-      match_timing = 6
-      opcode = 278
-   END
-   LPF ALTER_EFFECT
-      INT_VAR
-      silent = 1
-      match_opcode = 54
-      match_parameter2 = 0
-      match_timing = 8
-      opcode = 278
-   END
-   LPF ALTER_EFFECT
-      INT_VAR
-      silent = 1
-      match_opcode = 54
-      match_parameter2 = 0
-      match_timing = 10
-      opcode = 278
-   END
-      BUT_ONLY
+COPY_EXISTING_REGEXP GLOB ~^.+\.itm$~ ~override~
+  READ_ASCII 0x00 sig (8)
+  PATCH_IF (~%sig%~ STR_EQ ~ITM V1  ~) BEGIN
+    // temporary cumulative THAC0 bonuses become "attack roll" bonuses, so that they do not grant attacks
+    PATCH_FOR_EACH effect_timing IN 0 2 3 5 6 8 10 BEGIN
+      LPF ALTER_EFFECT INT_VAR silent = 1 match_opcode = 54 match_parameter2 = 0 match_timing = effect_timing opcode = 278 END
+    END
+  END
+BUT_ONLY
 
-COPY_EXISTING_REGEXP GLOB ~^.+\.spl$~ ~override~ 
-   LPF ALTER_EFFECT
-      INT_VAR
-      silent = 1
-      match_opcode = 54
-      match_parameter2 = 0
-      match_timing = 0
-      opcode = 278
-   END
-   LPF ALTER_EFFECT
-      INT_VAR
-      silent = 1
-      match_opcode = 54
-      match_parameter2 = 0
-      match_timing = 2
-      opcode = 278
-   END
-   LPF ALTER_EFFECT
-      INT_VAR
-      silent = 1
-      match_opcode = 54
-      match_parameter2 = 0
-      match_timing = 3
-      opcode = 278
-   END
-   LPF ALTER_EFFECT
-      INT_VAR
-      silent = 1
-      match_opcode = 54
-      match_parameter2 = 0
-      match_timing = 5
-      opcode = 278
-   END
-   LPF ALTER_EFFECT
-      INT_VAR
-      silent = 1
-      match_opcode = 54
-      match_parameter2 = 0
-      match_timing = 6
-      opcode = 278
-   END
-   LPF ALTER_EFFECT
-      INT_VAR
-      silent = 1
-      match_opcode = 54
-      match_parameter2 = 0
-      match_timing = 8
-      opcode = 278
-   END
-   LPF ALTER_EFFECT
-      INT_VAR
-      silent = 1
-      match_opcode = 54
-      match_parameter2 = 0
-      match_timing = 10
-      opcode = 278
-   END
-      BUT_ONLY
+COPY_EXISTING_REGEXP GLOB ~^.+\.spl$~ ~override~
+  READ_ASCII 0x00 sig (8)
+  PATCH_IF (~%sig%~ STR_EQ ~SPL V1  ~) BEGIN // IWD:EE ships a malformed #BONECIR.SPL
+    // temporary cumulative THAC0 bonuses become "attack roll" bonuses, so that they do not grant attacks
+    PATCH_FOR_EACH effect_timing IN 0 2 3 5 6 8 10 BEGIN
+      LPF ALTER_EFFECT INT_VAR silent = 1 match_opcode = 54 match_parameter2 = 0 match_timing = effect_timing opcode = 278 END
+    END
+  END
+BUT_ONLY
 
       
 ACTION_IF FILE_EXISTS_IN_GAME ~SPPR412.SPL~ THEN BEGIN

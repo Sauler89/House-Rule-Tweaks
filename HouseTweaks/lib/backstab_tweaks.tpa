@@ -21,11 +21,11 @@ LPF DELETE_EFFECT INT_VAR match_opcode = 272 END
   END
 
   
-ACTION_IF ("backstab_tweaks" = 0) THEN BEGIN
+ACTION_IF ("backstab_tweaks" = 1) THEN BEGIN
 
 ACTION_IF FILE_EXISTS_IN_GAME ~SPCL916.SPL~ BEGIN
 COPY_EXISTING ~SPCL916.SPL~ ~OVERRIDE~
- LPF ADD_SPELL_EFFECT INT_VAR opcode = 321 STR_VAR resource = C0HT#BS1 END
+ LPF ADD_SPELL_EFFECT INT_VAR opcode = 321 target = 1 timing = 1 STR_VAR resource = C0HT#BS1 END
  LPF CLONE_EFFECT INT_VAR match_opcode = 303 opcode = 263 parameter1 = 2 parameter2 = 0 END
  LPF CLONE_EFFECT INT_VAR match_opcode = 303 opcode = 318 parameter1 = 0 parameter2 = 0 STR_VAR resource = C0HT#BS1 END
 END

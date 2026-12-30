@@ -16,11 +16,11 @@ EXTERN SHTHLT01 QUOTA-2
 CHAIN SHTHLT01 QUOTA-2
 ~Give me however much gold you feel is appropriate for safekeeping, and I will ensure that your quota is paid even if you are not present. How much gold should I keep?~
 END
-  ++ ~1,000 gold.~ DO ~TakePartyGold(1000) DestroyGold(1000) IncrementGlobal("C0ThiefStrongholdQuotaStorage","GLOBAL",1000)~ + QUOTA-3
-  ++ ~2,000 gold.~ DO ~TakePartyGold(2000) DestroyGold(2000) IncrementGlobal("C0ThiefStrongholdQuotaStorage","GLOBAL",2000)~ + QUOTA-3
-  ++ ~3,000 gold.~ DO ~TakePartyGold(3000) DestroyGold(3000) IncrementGlobal("C0ThiefStrongholdQuotaStorage","GLOBAL",3000)~ + QUOTA-3
-  ++ ~4,000 gold.~ DO ~TakePartyGold(4000) DestroyGold(4000) IncrementGlobal("C0ThiefStrongholdQuotaStorage","GLOBAL",4000)~ + QUOTA-3
-  ++ ~5,000 gold.~ DO ~TakePartyGold(5000) DestroyGold(5000) IncrementGlobal("C0ThiefStrongholdQuotaStorage","GLOBAL",5000)~ + QUOTA-3
+  + ~PartyGoldGT(999)~ + ~1,000 gold.~ DO ~TakePartyGold(1000) DestroyGold(1000) IncrementGlobal("C0ThiefStrongholdQuotaStorage","GLOBAL",1000)~ + QUOTA-3
+  + ~PartyGoldGT(1999)~ + ~2,000 gold.~ DO ~TakePartyGold(2000) DestroyGold(2000) IncrementGlobal("C0ThiefStrongholdQuotaStorage","GLOBAL",2000)~ + QUOTA-3
+  + ~PartyGoldGT(2999)~ + ~3,000 gold.~ DO ~TakePartyGold(3000) DestroyGold(3000) IncrementGlobal("C0ThiefStrongholdQuotaStorage","GLOBAL",3000)~ + QUOTA-3
+  + ~PartyGoldGT(3999)~ + ~4,000 gold.~ DO ~TakePartyGold(4000) DestroyGold(4000) IncrementGlobal("C0ThiefStrongholdQuotaStorage","GLOBAL",4000)~ + QUOTA-3
+  + ~PartyGoldGT(4999)~ + ~5,000 gold.~ DO ~TakePartyGold(5000) DestroyGold(5000) IncrementGlobal("C0ThiefStrongholdQuotaStorage","GLOBAL",5000)~ + QUOTA-3
   ++ ~Actually, I don't need to leave you any gold for now.~ + QUOTA-4
 
 CHAIN SHTHLT01 QUOTA-3

@@ -72,7 +72,7 @@ COPY ~%MOD_FOLDER%/spells/c0hrair2.bam~ ~override~
 
 COPY ~%MOD_FOLDER%/spells/c0bleed.eff~ ~override~
 COPY ~%MOD_FOLDER%/spells/c0hrpan2.eff~ ~override~
-COPY ~%MOD_FOLDER%/spells/c0hrwolf.eff~ ~override~
+COPY ~%MOD_FOLDER%/spells/c0hrwol2.eff~ ~override~
 
 //////////////////////////////////////
 ////////////////SPELLS////////////////
@@ -91,6 +91,7 @@ COPY_EXISTING ~CLABDR04.2DA~ ~OVERRIDE~
 COPY_EXISTING_REGEXP ~LUDR.*\.2DA~ ~OVERRIDE~
   REPLACE_TEXTUALLY ~GA_SPPR731~ ~*~
   REPLACE_TEXTUALLY ~GA_SPPR732~ ~*~
+BUT_ONLY
 
 COPY_EXISTING_REGEXP GLOB ~.*\.2da~ ~override~
   REPLACE_TEXTUALLY ~GA_SPCL611~ ~GA_C0WSHAP~
@@ -99,7 +100,8 @@ COPY_EXISTING_REGEXP GLOB ~.*\.2da~ ~override~
   REPLACE_TEXTUALLY ~GA_SPCL632~ ~****      ~
   REPLACE_TEXTUALLY ~GA_SPCL633~ ~****      ~
   REPLACE_TEXTUALLY ~GA_SPCL634~ ~****      ~
-  
+BUT_ONLY
+
 APPEND ~clabdr01.2da~ ~POLYELEM ****    ****    ****    ****    ****    ****    ****    ****    ****    ****    ****    ****    ****    GA_C0WSHA3~
 APPEND ~clabdr04.2da~ ~POLYELEM ****    ****    ****    ****    ****    ****    ****    ****    ****    ****    ****    ****    ****    GA_C0WSHA3~
 
@@ -130,7 +132,7 @@ COPY ~%MOD_FOLDER%/spells/c0hrpan2.spl~ ~override~
 COPY ~%MOD_FOLDER%/spells/c0hrpant.spl~ ~override~
 SAY NAME1 ~Shapeshift: Panther~
 COPY ~%MOD_FOLDER%/spells/c0hrsala.spl~ ~override~
-COPY ~%MOD_FOLDER%/spells/c0hrwolf.spl~ ~override~
+COPY ~%MOD_FOLDER%/spells/c0hrwol2.spl~ ~override~ // knockdown on hit, see C0HRWOLF.ITM
 COPY ~%MOD_FOLDER%/spells/c0hrwyvv.spl~ ~override~
 
 COPY ~%MOD_FOLDER%/2da/c0wshap2.2da~ ~override~
@@ -218,6 +220,18 @@ COPY ~%MOD_FOLDER%/spells/C0HRBEAR.ITM~ ~override~
 SAY NAME1 ~Natural Weapon (Bear)~
 SAY NAME2 ~Natural Weapon (Bear)~
 
+// the bear hug spell is missing in IWD:EE: provide the documented 2d6 crushing damage
+ACTION_IF NOT FILE_EXISTS_IN_GAME ~OHRHUG.SPL~ BEGIN
+  COPY ~%MOD_FOLDER%/spells/c0hrboa2.spl~ ~override/c0hrbea2.spl~
+    PATCH_FOR_EACH stun_effect IN 45 139 141 142 BEGIN
+      LPF DELETE_EFFECT INT_VAR match_opcode = stun_effect END
+    END
+    LPF ALTER_EFFECT INT_VAR match_opcode = 12 dicenumber = 2 dicesize = 6 END
+
+  COPY_EXISTING ~C0HRBEAR.ITM~ ~override~
+    LPF ALTER_EFFECT INT_VAR match_opcode = 146 STR_VAR match_resource = OHRHUG resource = C0HRBEA2 END
+END
+
 COPY ~%MOD_FOLDER%/spells/C0HRBOAR.ITM~ ~override~
 SAY NAME1 ~Natural Weapon (Boar)~
 SAY NAME2 ~Natural Weapon (Boar)~
@@ -233,6 +247,8 @@ SAY NAME2 ~Natural Weapon (Spider)~
 COPY ~%MOD_FOLDER%/spells/C0HRWOLF.ITM~ ~override~
 SAY NAME1 ~Natural Weapon (Wolf)~
 SAY NAME2 ~Natural Weapon (Wolf)~
+  // C0HRWOLF is the shapeshift itself: it must not be cast on whoever gets bitten
+  LPF ALTER_EFFECT INT_VAR match_opcode = 146 STR_VAR match_resource = C0HRWOLF resource = C0HRWOL2 END
 
 ADD_PROJECTILE ~%MOD_FOLDER%/spells/c0hrwwol.pro~ ~Winter Wolf Breath~
 
@@ -261,10 +277,12 @@ SAY NAME2 ~Natural Weapon (Air Elemental)~
 COPY ~%MOD_FOLDER%/spells/C0HREART.ITM~ ~override~
 SAY NAME1 ~Natural Weapon (Earth Elemental)~
 SAY NAME2 ~Natural Weapon (Earth Elemental)~
+  LPF ALTER_EFFECT INT_VAR match_opcode = 44 match_dicesize = 14 dicesize = 15 END // enhanced form starts at level 15
 
 COPY ~%MOD_FOLDER%/spells/C0HRWATE.ITM~ ~override~
 SAY NAME1 ~Natural Weapon (Water Elemental)~
 SAY NAME2 ~Natural Weapon (Water Elemental)~
+  LPF ALTER_EFFECT INT_VAR match_opcode = 89 match_parameter1 = 100 parameter1 = 30 END // 30% like the other physical resistances
 
 COPY_EXISTING ~spin124.spl~ ~override~
   LPF ADD_SPELL_EFFECT

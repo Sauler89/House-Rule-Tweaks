@@ -28,6 +28,7 @@ LPF ALTER_EFFECT INT_VAR match_opcode = 326 parameter2 = C0_HT_EXPERIENCE_2 matc
 
 COPY_EXISTING ~C0XPBK1B.SPL~ ~override~
 LPF ALTER_EFFECT INT_VAR match_opcode = 139 parameter1 = RESOLVE_STR_REF (~Target's experience has been raised.~) END
+LPF ALTER_EFFECT INT_VAR match_opcode = 104 parameter1 = 10000 END // the file has 9524, already reduced for humans (C0XPBK1E does that)
 
 ACTION_IF FILE_EXISTS_IN_GAME ~C0RACHUM.SPL~ THEN BEGIN
 COPY_EXISTING ~C0XPBK1B.SPL~ ~override~

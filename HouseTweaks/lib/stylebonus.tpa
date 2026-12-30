@@ -276,7 +276,7 @@ Proficient (1 slot): The wielder is no longer penalized and gains a +2 bonus to 
 
 Specialized (2 slots): The wielder gains a further +2 to damage rolls and a -1 bonus to Speed Factor.
 
-Master (3 slots): The wielder gains gains a further +2 to damage rolls a critical hit threat range of 19-20.
+Master (3 slots): The wielder gains a further +2 to damage rolls and a critical hit threat range of 19-20.
 
 High Master (4 slots): The wielder gains a further +2 to damage rolls and -1 to Speed Factor.
 
@@ -296,7 +296,7 @@ Master (3 slots): The wielder gains a further -2 bonus to Armor Class and an add
 
 High Master (4 slots): The wielder gains a further -2 bonus to Armor Class and an additional -1 against missile weapons.
 
-Grand Master (5 slots): The wielder gains a further -2 bonus to Armor Class and an additional -1 against missile weapons.
+Grand Master (5 slots): The wielder gains a further -2 bonus to Armor Class and an additional -2 against missile weapons.
 
 NOTE: Despite the name of this style, any one-handed melee weapon in combination with a shield will receive the aforementioned bonuses.~)
 	  END
@@ -314,7 +314,7 @@ Master (3 slots): The wielder gains a further +1 bonus to THAC0, Speed Factor, a
 
 High Master (4 slots): The wielder gains a further +1 bonus to THAC0, damage rolls and Speed Factor, and a further -1 bonus to Armor Class vs. melee weapons.
 
-Grand Master (5 slots): The wielder gains a further +1 bonus to THAC0, dmaage rolls, Armor Class vs. melee weapons, Speed Factor and a critical hit threat range of 15-20.~)
+Grand Master (5 slots): The wielder gains a further +1 bonus to THAC0, damage rolls, Armor Class vs. melee weapons, Speed Factor and a critical hit threat range of 15-20.~)
 	  END
 	  PATCH_IF ~%text%~ STRING_EQUAL_CASE ~2WEAPON~ BEGIN
 	    SET patch_row = %row%

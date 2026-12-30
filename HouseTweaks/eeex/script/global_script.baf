@@ -3,4 +3,5 @@ IF
 THEN
     RESPONSE #100
         CreateCreatureObject("C0PR#EF",Player1,0,0,0)
+        Continue()
 END

@@ -443,6 +443,7 @@ ACTION_DEFINE_ASSOCIATIVE_ARRAY	WEAPPROF_CLASS	BEGIN
   ~CLERIC_RANGER~ => 21
   ~MONK~ => 51
   ~SHAMAN~ => 60
+  ~SORCERER~ => 4 // no column of their own, sorcerers use the mage one
 END
 ACTION_PHP_EACH WEAPPROF_CLASS AS class => class_number BEGIN
 
@@ -902,7 +903,7 @@ COPY_EXISTING_REGEXP GLOB ~.*\.itm~ ~override~ //copies all item files
       READ_BYTE    0x1F cthief //reads the byte containing cleric/thieves usability flag
       READ_SHORT    0x1C type //reads the byte containing item type
       PATCH_IF (type = 5) BEGIN // if it is arrows
-        WRITE_BYTE    0x1F (thief BAND 0b11111101)  // makes usable by cleric/thieves
+        WRITE_BYTE    0x1F (cthief BAND 0b11111101)  // makes usable by cleric/thieves
       END
     END
   END

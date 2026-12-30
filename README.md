@@ -115,7 +115,7 @@ TWO-HANDED: This fighting style allows the character to use a two-handed melee w
 >
 >Specialized (2 slots): The wielder gains a further +2 to damage rolls and a -1 bonus to Speed Factor.
 >
->Master (3 slots): The wielder gains gains a further +2 to damage rolls a critical hit threat range of 19-20.
+>Master (3 slots): The wielder gains a further +2 to damage rolls and a critical hit threat range of 19-20.
 >
 >High Master (4 slots): The wielder gains a further +2 to damage rolls and -1 to Speed Factor.
 >
@@ -127,13 +127,13 @@ SWORD AND SHIELD: Anyone can pick up a shield and get its basic protection bonus
 >
 >Proficient (1 slot): The wielder gains a -1 bonus to Armor Class and an additional -1 against missile weapons.
 >
->Specialized (2 slots): The wielder is no longer penalized and gains a -2 bonus to Armor Class and an additional -2 against missile weapons.
+>Specialized (2 slots): The wielder is no longer penalized and gains a further -1 bonus to Armor Class and an additional -2 against missile weapons.
 >
->Master (3 slots): The wielder gains a further -1 bonus to Armor Class and an additional -1 against missile weapons.
+>Master (3 slots): The wielder gains a further -2 bonus to Armor Class and an additional -1 against missile weapons.
 >
->High Master (4 slots): The wielder gains a further -1 bonus to Armor Class and an additional -1 against missile weapons.
+>High Master (4 slots): The wielder gains a further -2 bonus to Armor Class and an additional -1 against missile weapons.
 >
->Grand Master (5 slots): The wielder gains a further -2 bonus to Armor Class and an additional -1 against missile weapons.
+>Grand Master (5 slots): The wielder gains a further -2 bonus to Armor Class and an additional -2 against missile weapons.
 >
 >NOTE: Despite the name of this style, any one-handed melee weapon in combination with a shield will receive the aforementioned bonuses.
 
@@ -149,7 +149,7 @@ SINGLE-WEAPON: This fighting style is for characters who do not wish to use a sh
 >
 >High Master (4 slots): The wielder gains a further +1 bonus to THAC0, damage rolls and Speed Factor.
 >
->Grand Master (5 slots): The wielder gains a further +1 bonus to THAC0, dmaage rolls, Armor Class vs. melee weapons, Speed Factor and a critical hit threat range of 15-20.
+>Grand Master (5 slots): The wielder gains a further +1 bonus to THAC0, damage rolls, Armor Class vs. melee weapons, Speed Factor and a critical hit threat range of 15-20.
 
 TWO-WEAPON: This fighting style allows the character to use two melee weapons at the same time with fewer penalties. Those who master the technique of dual-wielding even receive exclusive bonuses according to their degree of mastery.
 >
@@ -206,25 +206,25 @@ As an addendum: Dragon Disciples will absolutely LOVE this change.
 
 This component makes the mental ability scores of Intelligence, Wisdom and Charisma more persistently valuable to spellcasters, giving them extra spell slots per ability point.
 
-Bonus spell slots for Mages:
+Bonus spell slots for Mages (total bonus slots, spell levels 1 to 9):
 
->17: +1 Level 1, 2
+>17: 1 / 1
 >
->18: +1 Level 1, 2, 3, 4, 5
+>18: 2 / 2 / 1 / 1
 >
->19: +1 Level 3, 4, 6
+>19: 2 / 2 / 2 / 2 / 1 / 1
 >
->20: +1 Level 1, 2, 7
+>20: 3 / 3 / 2 / 2 / 2 / 1 / 1
 >
->21: +1 Level 3, 4, 5, 6, 8
+>21: 3 / 3 / 2 / 2 / 2 / 2 / 1 / 1
 >
->22: +1 Level 1, 2, 5, 7, 9
+>22: 3 / 3 / 3 / 3 / 3 / 3 / 2 / 1 / 1
 >
->23: +1 Level 1, 3, 6, 8
+>23: 3 / 3 / 3 / 3 / 3 / 3 / 3 / 2 / 1
 >
->24: +1 Level 2, 3, 4, 5, 6, 7, 9
+>24: 4 / 4 / 4 / 4 / 3 / 3 / 3 / 3 / 1
 >
->25: +1 Level 4, 5, 7, 8, 9
+>25: 4 / 4 / 4 / 4 / 4 / 4 / 3 / 3 / 2
 
 Bonus spell slots for Rangers and Paladins:
 
@@ -248,25 +248,25 @@ Bonus spell slots for Rangers and Paladins:
 
 CHARISMA: Charisma measures a character's persuasiveness, personal magnetism, and ability to lead. This ability is important to the Bard, Paladin, Sorcerer and Shaman.
 
-Bonus spell slots for Sorcerers:
+Bonus spell slots for Sorcerers (total bonus slots, spell levels 1 to 9):
 
->17: +1 Level 1, 2
+>17: 1 / 1
 >
->18: +1 Level 1, 2, 3, 4, 5
+>18: 2 / 2 / 1 / 1
 >
->19: +1 Level 3, 4, 6
+>19: 2 / 2 / 2 / 2 / 1 / 1
 >
->20: +1 Level 1, 2, 7
+>20: 3 / 3 / 2 / 2 / 2 / 1 / 1
 >
->21: +1 Level 3, 4, 5, 6, 8
+>21: 3 / 3 / 2 / 2 / 2 / 2 / 1 / 1
 >
->22: +1 Level 1, 2, 5, 7, 9
+>22: 3 / 3 / 3 / 3 / 3 / 3 / 2 / 1 / 1
 >
->23: +1 Level 1, 3, 6, 8
+>23: 3 / 3 / 3 / 3 / 3 / 3 / 3 / 2 / 1
 >
->24: +1 Level 2, 3, 4, 5, 6, 7, 9
+>24: 4 / 4 / 4 / 4 / 3 / 3 / 3 / 3 / 1
 >
->25: +1 Level 4, 5, 7, 8, 9
+>25: 4 / 4 / 4 / 4 / 4 / 4 / 3 / 3 / 2
 
 Bonus spell slots for Bards:
 
@@ -288,42 +288,26 @@ Bonus spell slots for Bards:
 >
 >25: +1 Level 6
 
-Bonus spell slots for Shamans:
->
->17: +1 Level 1, 2
->
->18: +1 Level 1, 2, 3, 4, 5
->
->19: +1 Level 3, 4, 6
->
->20: +1 Level 1, 2, 7
->
->21: +1 Level 3, 4, 5, 6
->
->22: +1 Level 1, 2, 5, 7
->
->23: +1 Level 1, 3, 6
->
->24: +1 Level 2, 3, 4, 5, 6, 7
->
->25: +1 Level 4, 5, 7
+Bonus spell slots for Shamans (total bonus slots, spell levels 1 to 7):
 
-## Warrior HLAs
-*Modifies the HLAs Resist Magic, Critical Strike, War Cry*
+>17: 1 / 1
+>
+>18: 2 / 2 / 1 / 1
+>
+>19: 2 / 2 / 2 / 2 / 1 / 1
+>
+>20: 3 / 3 / 2 / 2 / 2 / 1 / 1
+>
+>21: 3 / 3 / 2 / 2 / 2 / 2 / 1
+>
+>22: 3 / 3 / 3 / 3 / 3 / 3 / 2
+>
+>23: 3 / 3 / 3 / 3 / 3 / 3 / 3
+>
+>24: 4 / 4 / 4 / 4 / 3 / 3 / 3
+>
+>25: 4 / 4 / 4 / 4 / 4 / 4 / 4
 
-These three High Level Abilities are, in my opinion, poorly implemented. War Cry has a pathetic effect, Resist Magic has anti-synergy with spells and equipment, and Critical Strike is abused with high APR which overshadows Whirlwind Attack. As such, I’ve changed all three abilities significantly:
-
-**Resist Magic**
-
-This ability allows the warrior to temporarily tap a great inner strength and fight off the effects of malevolent magic. For 5 rounds, the warrior gains a +10 bonus to all saves. In addition, the warrior absorbs the next 20 spell level’s worth of spells cast upon them. The saving throw bonus always persists for the full duration.
-
-**Critical Strike**
-
-A high-level warrior’s intimate knowledge of vital spots on opponents allows them to, once per day, concentrate their next attack to strike a vital area. With this ability, the warrior’s next attack is a natural 20, a critical hit that deals 4x damage (2x against enemies immune to critical hits).
-
-**War Cry**
-
-With a War Cry, the warrior lets out an invigorating roar, healing their hit points to full in addition to removing fatigue and restoring drained levels.
 ## Improved Dialogues (BG:EE)
 *Makes a couple interactions more convenient for the player.*
 

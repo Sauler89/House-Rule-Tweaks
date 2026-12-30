@@ -43,7 +43,7 @@ COPY_EXISTING_REGEXP GLOB ~.*\.itm~ ~override~ //copies all item files
       READ_BYTE    0x1F row2
       READ_BYTE    0x20 row3
       READ_BYTE    0x21 row4
-      READ_SHORT    0x31 proficiency 
+      READ_BYTE     0x31 proficiency 
       PATCH_IF ((proficiency = 92) OR (proficiency = 89) OR (proficiency = 115) OR (proficiency = 103) OR (proficiency = 96) OR (proficiency = 106) OR (proficiency = 100) OR (proficiency = 99) OR (proficiency = 94) OR (proficiency = 104) OR (proficiency = 90) OR (proficiency = 101) OR (proficiency = 102) OR (proficiency = 95) OR (proficiency = 105) OR (proficiency = 91) OR (proficiency = 93) OR (proficiency = 97) OR (proficiency = 98)) BEGIN
         WRITE_BYTE    0x1E (row1 BAND 0b00111111) 
         WRITE_BYTE    0x1F (row2 BAND 0b00000000)
@@ -477,7 +477,7 @@ COPY_EXISTING ~C0PR#SS.SPL~ ~OVERRIDE~
 COPY_EXISTING ~C0PR#LB.SPL~ ~OVERRIDE~
     LPF ADD_SPELL_EFFECT INT_VAR opcode = 401 target = 1 timing = 9 special = IDS_OF_SYMBOL (~STATS~ ~C0_PROFICIENCYLONGBOW~) parameter1 = 1 parameter2 = 1 END
 
-COPY_EXISTING ~C0PR#SS.SPL~ ~OVERRIDE~
+COPY_EXISTING ~C0PR#SB.SPL~ ~OVERRIDE~
     LPF ADD_SPELL_EFFECT INT_VAR opcode = 401 target = 1 timing = 9 special = IDS_OF_SYMBOL (~STATS~ ~C0_PROFICIENCYSHORTBOW~) parameter1 = 1 parameter2 = 1 END
 
 COPY_EXISTING ~C0PR#AX.SPL~ ~OVERRIDE~

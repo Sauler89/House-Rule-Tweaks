@@ -68,8 +68,7 @@ OUTER_SET goblin = RESOLVE_STR_REF (@117)
 OUTER_SET goblin_desc = RESOLVE_STR_REF (@118)
 
 OUTER_SET golem = RESOLVE_STR_REF (@119)
-OUTER_SET golem_desc = RESOLVE_STR_REF (~Golem
-@119 is a broad term that covers many types of magical constructs. Most are humanoid, though they can be of inhuman size, and most require magical means to destroy them.~)
+OUTER_SET golem_desc = RESOLVE_STR_REF (@120)
 
 OUTER_SET hobgoblin = RESOLVE_STR_REF (@121)
 OUTER_SET hobgoblin_desc = RESOLVE_STR_REF (@122)
@@ -181,7 +180,6 @@ BEHOLDER                %beholder%       123     %beholder_desc%
 CARRIONCRAWLER          %carrioncrawler%        104     %carrioncrawler_desc%
 DOPPLEGANGER			%doppleganger%			106		%doppleganger_desc%
 DRAGON                  %dragon%       146     %dragon_desc%
-DRIDER					%drider%			172		%drider_desc%
 DWARF					%dwarf%		4		%dwarf_desc%
 ELEMENTAL               %elemental%        145     %elemental_desc%
 ELF 					%elf% 		2		%elf_desc%
@@ -229,6 +227,12 @@ UMBERHULK               %umberhulk%       130     %umberhulk_desc%
 VAMPIRE                 %vampire%       125     %vampire_desc%
 WOLF					%wolf%			117		%wolf_desc%
 WYVERN					%wyvern%			118		%wyvern_desc%
-YETI					%yeti%			179		%yeti_desc%
 YUANTI					%yuanti%			154		%yuanti_desc%
 ZOMBIE					%zombie%			148		%zombie_desc%~
+
+// races that do not exist in IWD:EE (172 is BARBARIAN there, 179 is undefined)
+ACTION_IF NOT GAME_IS ~iwdee~ BEGIN
+APPEND haterace.2da
+~DRIDER					%drider%			172		%drider_desc%
+YETI					%yeti%			179		%yeti_desc%~
+END

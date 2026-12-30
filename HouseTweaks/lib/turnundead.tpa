@@ -8,6 +8,14 @@ COPY_EXISTING ~CLABPR01.2DA~ OVERRIDE
 BUT_ONLY
 END
 
+ACTION_IF FILE_EXISTS_IN_GAME ~CLABPA01.2DA~ BEGIN
+COPY_EXISTING ~CLABPA01.2DA~ OVERRIDE
+  // Borrowed from Rogue Rebalancing
+        LPF set_clab_2da_entries INT_VAR f_MinLevel = 1 f_MaxLevel = 1 STR_VAR f_Entry = AP_C0TURNU END
+  PRETTY_PRINT_2DA
+BUT_ONLY
+END
+
 COPY_EXISTING ~KITLIST.2DA~ ~override~
   READ_2DA_ENTRIES_NOW ~fig_kitlist~ 10
   FOR (row = 1; row < fig_kitlist; row += 1) BEGIN

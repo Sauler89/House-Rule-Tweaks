@@ -3,371 +3,383 @@ LAF ADD_IDS_ENTRY INT_VAR minValue = 1 maxValue = 255 preferredValue = 185 STR_V
 
 OUTER_SET aasimar_lcase = RESOLVE_STR_REF(@556)
 OUTER_SET aasimar_ucase = RESOLVE_STR_REF(@557)
-APPEND ~racetext.2da~ ~AASIMAR   185        %aasimar_lcase%       -1         %aasimar_ucase%          -1~ UNLESS ~AASIMAR~
-APPEND ~racefeat.2da~ ~AASIMAR   1~ UNLESS ~AASIMAR~
+APPEND ~racetext.2da~ ~AASIMAR   %value%        %aasimar_lcase%       -1         %aasimar_ucase%          -1~ UNLESS ~^AASIMAR[ %TAB%]~
+APPEND ~racefeat.2da~ ~AASIMAR   1~ UNLESS ~^AASIMAR[ %TAB%]~
 
 END
 
 OUTER_SET ankheg_lcase = RESOLVE_STR_REF(@558)
 OUTER_SET ankheg_ucase = RESOLVE_STR_REF(@73)
-APPEND ~racetext.2da~ ~ANKHEG   101        %ankheg_lcase%       -1         %ankheg_ucase%          -1~ UNLESS ~ANKHEG~
+APPEND ~racetext.2da~ ~ANKHEG   101        %ankheg_lcase%       -1         %ankheg_ucase%          -1~ UNLESS ~^ANKHEG[ %TAB%]~
 
 OUTER_SET basilisk_lcase = RESOLVE_STR_REF(@559)
 OUTER_SET basilisk_ucase = RESOLVE_STR_REF(@75)
-APPEND ~racetext.2da~ ~BASILISK   102        %basilisk_lcase%       -1         %basilisk_ucase%          -1~ UNLESS ~BASILISK~
+APPEND ~racetext.2da~ ~BASILISK   102        %basilisk_lcase%       -1         %basilisk_ucase%          -1~ UNLESS ~^BASILISK[ %TAB%]~
 
 OUTER_SET crawler_lcase = RESOLVE_STR_REF(@560)
 OUTER_SET crawler_ucase = RESOLVE_STR_REF(@81)
-APPEND ~racetext.2da~ ~CARRIONCRAWLER   104        %crawler_lcase%       -1         %crawler_ucase%          -1~ UNLESS ~CARRIONCRAWLER~
+APPEND ~racetext.2da~ ~CARRIONCRAWLER   104        %crawler_lcase%       -1         %crawler_ucase%          -1~ UNLESS ~^CARRIONCRAWLER[ %TAB%]~
 
 OUTER_SET golem_lcase = RESOLVE_STR_REF(@608)
 OUTER_SET golem_ucase = RESOLVE_STR_REF(@119)
-APPEND ~racetext.2da~ ~GOLEM   144        %golem_lcase%       -1         %golem_ucase%          -1~ UNLESS ~GOLEM~
+APPEND ~racetext.2da~ ~GOLEM   144        %golem_lcase%       -1         %golem_ucase%          -1~ UNLESS ~^GOLEM[ %TAB%]~
 
 OUTER_SET dog_lcase = RESOLVE_STR_REF(@561)
 OUTER_SET dog_ucase = RESOLVE_STR_REF(@562)
-APPEND ~racetext.2da~ ~DOG   105        %dog_lcase%       -1         %dog_ucase%          -1~ UNLESS ~DOG~
+APPEND ~racetext.2da~ ~DOG   105        %dog_lcase%       -1         %dog_ucase%          -1~ UNLESS ~^DOG[ %TAB%]~
 
 OUTER_SET doppleganger_lcase = RESOLVE_STR_REF(@563)
 OUTER_SET doppleganger_ucase = RESOLVE_STR_REF(@85)
-APPEND ~racetext.2da~ ~DOPPLEGANGER   106        %doppleganger_lcase%       -1         %doppleganger_ucase%          -1~ UNLESS ~DOPPLEGANGER~
+APPEND ~racetext.2da~ ~DOPPLEGANGER   106        %doppleganger_lcase%       -1         %doppleganger_ucase%          -1~ UNLESS ~^DOPPLEGANGER[ %TAB%]~
 
 OUTER_SET ettercap_lcase = RESOLVE_STR_REF(@564)
 OUTER_SET ettercap_ucase = RESOLVE_STR_REF(@97)
-APPEND ~racetext.2da~ ~ETTERCAP   107        %ettercap_lcase%       -1         %ettercap_ucase%          -1~ UNLESS ~ETTERCAP~
+APPEND ~racetext.2da~ ~ETTERCAP   107        %ettercap_lcase%       -1         %ettercap_ucase%          -1~ UNLESS ~^ETTERCAP[ %TAB%]~
 
 OUTER_SET ghoul_lcase = RESOLVE_STR_REF(@565)
 OUTER_SET ghoul_ucase = RESOLVE_STR_REF(@105)
-APPEND ~racetext.2da~ ~GHOUL   108        %ghoul_lcase%       -1         %ghoul_ucase%          -1~ UNLESS ~GHOUL~
+APPEND ~racetext.2da~ ~GHOUL   108        %ghoul_lcase%       -1         %ghoul_ucase%          -1~ UNLESS ~^GHOUL[ %TAB%]~
 
 OUTER_SET gibberling_lcase = RESOLVE_STR_REF(@566)
 OUTER_SET gibberling_Ucase = RESOLVE_STR_REF(@109)
-APPEND ~racetext.2da~ ~GIBBERLING   109        %gibberling_lcase%       -1         %gibberling_Ucase%          -1~ UNLESS ~GIBBERLING~
+APPEND ~racetext.2da~ ~GIBBERLING   109        %gibberling_lcase%       -1         %gibberling_Ucase%          -1~ UNLESS ~^GIBBERLING[ %TAB%]~
 
 OUTER_SET gnoll_lcase = RESOLVE_STR_REF(@567)
 OUTER_SET gnoll_ucase = RESOLVE_STR_REF(@113)
-APPEND ~racetext.2da~ ~GNOLL   110        %gnoll_lcase%       -1         %gnoll_ucase%          -1~ UNLESS ~GNOLL~
+APPEND ~racetext.2da~ ~GNOLL   110        %gnoll_lcase%       -1         %gnoll_ucase%          -1~ UNLESS ~^GNOLL[ %TAB%]~
 
 OUTER_SET hobgoblin_lcase = RESOLVE_STR_REF(@568)
 OUTER_SET hobgoblin_ucase = RESOLVE_STR_REF(@121)
-APPEND ~racetext.2da~ ~HOBGOBLIN   111        %hobgoblin_lcase%       -1         %hobgoblin_ucase%          -1~ UNLESS ~HOBGOBLIN~
+APPEND ~racetext.2da~ ~HOBGOBLIN   111        %hobgoblin_lcase%       -1         %hobgoblin_ucase%          -1~ UNLESS ~^HOBGOBLIN[ %TAB%]~
 
 OUTER_SET kobold_lcase = RESOLVE_STR_REF(@569)
 OUTER_SET kobold_ucase = RESOLVE_STR_REF(@133)
-APPEND ~racetext.2da~ ~KOBOLD   112        %kobold_lcase%       -1         %kobold_ucase%          -1~ UNLESS ~KOBOLD~
+APPEND ~racetext.2da~ ~KOBOLD   112        %kobold_lcase%       -1         %kobold_ucase%          -1~ UNLESS ~^KOBOLD[ %TAB%]~
 
 OUTER_SET ogre_lcase = RESOLVE_STR_REF(@570)
 OUTER_SET ogre_ucase = RESOLVE_STR_REF(@151)
-APPEND ~racetext.2da~ ~OGRE   113        %ogre_lcase%       -1         %ogre_ucase%          -1~ UNLESS ~OGRE~
+APPEND ~racetext.2da~ ~OGRE   113        %ogre_lcase%       -1         %ogre_ucase%          -1~ UNLESS ~^OGRE[ %TAB%]~
 
 OUTER_SET skeleton_lcase = RESOLVE_STR_REF(@571)
 OUTER_SET skeleton_ucase = RESOLVE_STR_REF(@167)
-APPEND ~racetext.2da~ ~SKELETON   115        %skeleton_lcase%       -1         %skeleton_ucase%          -1~ UNLESS ~SKELETON~
+APPEND ~racetext.2da~ ~SKELETON   115        %skeleton_lcase%       -1         %skeleton_ucase%          -1~ UNLESS ~^SKELETON[ %TAB%]~
 
 OUTER_SET spider_lcase = RESOLVE_STR_REF(@572)
 OUTER_SET spider_ucase = RESOLVE_STR_REF(@171)
-APPEND ~racetext.2da~ ~SPIDER   116        %spider_lcase%       -1         %spider_ucase%          -1~ UNLESS ~SPIDER~
+APPEND ~racetext.2da~ ~SPIDER   116        %spider_lcase%       -1         %spider_ucase%          -1~ UNLESS ~^SPIDER[ %TAB%]~
 
 OUTER_SET wolf_lcase = RESOLVE_STR_REF(@573)
 OUTER_SET wolf_ucase = RESOLVE_STR_REF(@179)
-APPEND ~racetext.2da~ ~WOLF   117        %wolf_lcase%       -1         %wolf_ucase%          -1~ UNLESS ~WOLF~
+APPEND ~racetext.2da~ ~WOLF   117        %wolf_lcase%       -1         %wolf_ucase%          -1~ UNLESS ~^WOLF[ %TAB%]~
 
 OUTER_SET wyvern_lcase = RESOLVE_STR_REF(@574)
 OUTER_SET wyvern_ucase = RESOLVE_STR_REF(@181)
-APPEND ~racetext.2da~ ~WYVERN   118        %wyvern_lcase%       -1         %wyvern_ucase%          -1~ UNLESS ~WYVERN~
+APPEND ~racetext.2da~ ~WYVERN   118        %wyvern_lcase%       -1         %wyvern_ucase%          -1~ UNLESS ~^WYVERN[ %TAB%]~
 
 OUTER_SET slime_lcase = RESOLVE_STR_REF(@575)
 OUTER_SET slime_ucase = RESOLVE_STR_REF(@169)
-APPEND ~racetext.2da~ ~SLIME   119        %slime_lcase%       -1         %slime_ucase%          -1~ UNLESS ~SLIME~
+APPEND ~racetext.2da~ ~SLIME   119        %slime_lcase%       -1         %slime_ucase%          -1~ UNLESS ~^SLIME[ %TAB%]~
 
 OUTER_SET fairy_lcase = RESOLVE_STR_REF(@576)
 OUTER_SET fairy_ucase = RESOLVE_STR_REF(@577)
-APPEND ~racetext.2da~ ~FAIRY   120        %fairy_lcase%       -1         %fairy_ucase%          -1~ UNLESS ~FAIRY~
+APPEND ~racetext.2da~ ~FAIRY   120        %fairy_lcase%       -1         %fairy_ucase%          -1~ UNLESS ~^FAIRY[ %TAB%]~
 
 OUTER_SET fiend_lcase = RESOLVE_STR_REF(@578)
 OUTER_SET fiend_ucase = RESOLVE_STR_REF(@83)
-APPEND ~racetext.2da~ ~DEMONIC   121        %fiend_lcase%       -1         %fiend_ucase%          -1~ UNLESS ~DEMONIC~
+APPEND ~racetext.2da~ ~DEMONIC   121        %fiend_lcase%       -1         %fiend_ucase%          -1~ UNLESS ~^DEMONIC[ %TAB%]~
 
 OUTER_SET lycanthrope_lcase = RESOLVE_STR_REF(@579)
 OUTER_SET lycanthrope_ucase = RESOLVE_STR_REF(@141)
-APPEND ~racetext.2da~ ~LYCANTHROPE   122        %lycanthrope_lcase%       -1         %lycanthrope_ucase%          -1~ UNLESS ~LYCANTHROPE~
+APPEND ~racetext.2da~ ~LYCANTHROPE   122        %lycanthrope_lcase%       -1         %lycanthrope_ucase%          -1~ UNLESS ~^LYCANTHROPE[ %TAB%]~
 
 OUTER_SET beholder_lcase = RESOLVE_STR_REF(@580)
 OUTER_SET beholder_ucase = RESOLVE_STR_REF(@77)
-APPEND ~racetext.2da~ ~BEHOLDER   123        %beholder_lcase%       -1         %beholder_ucase%          -1~ UNLESS ~BEHOLDER~
+APPEND ~racetext.2da~ ~BEHOLDER   123        %beholder_lcase%       -1         %beholder_ucase%          -1~ UNLESS ~^BEHOLDER[ %TAB%]~
 
 OUTER_SET mindflayer_lcase = RESOLVE_STR_REF(@581)
 OUTER_SET mindflayer_ucase = RESOLVE_STR_REF(@145)
-APPEND ~racetext.2da~ ~MIND_FLAYER   124        %mindflayer_lcase%       -1         %mindflayer_ucase%          -1~ UNLESS ~MIND_FLAYER~
+APPEND ~racetext.2da~ ~MIND_FLAYER   124        %mindflayer_lcase%       -1         %mindflayer_ucase%          -1~ UNLESS ~^MIND_FLAYER[ %TAB%]~
 
 OUTER_SET vampire_lcase = RESOLVE_STR_REF(@582)
 OUTER_SET vampire_ucase = RESOLVE_STR_REF(@177)
-APPEND ~racetext.2da~ ~VAMPIRE   125        %vampire_lcase%       -1         %vampire_ucase%          -1~ UNLESS ~VAMPIRE~
+APPEND ~racetext.2da~ ~VAMPIRE   125        %vampire_lcase%       -1         %vampire_ucase%          -1~ UNLESS ~^VAMPIRE[ %TAB%]~
 
 OUTER_SET vampyre_lcase = RESOLVE_STR_REF(@583)
 OUTER_SET vampyre_ucase = RESOLVE_STR_REF(@584)
-APPEND ~racetext.2da~ ~VAMPYRE   126        %vampyre_lcase%       -1         %vampyre_ucase%          -1~ UNLESS ~VAMPYRE~
+APPEND ~racetext.2da~ ~VAMPYRE   126        %vampyre_lcase%       -1         %vampyre_ucase%          -1~ UNLESS ~^VAMPYRE[ %TAB%]~
 
 OUTER_SET otyugh_lcase = RESOLVE_STR_REF(@585)
 OUTER_SET otyugh_ucase = RESOLVE_STR_REF(@155)
-APPEND ~racetext.2da~ ~OTYUGH   127        %otyugh_lcase%       -1         %otyugh_ucase%          -1~ UNLESS ~OTYUGH~
+APPEND ~racetext.2da~ ~OTYUGH   127        %otyugh_lcase%       -1         %otyugh_ucase%          -1~ UNLESS ~^OTYUGH[ %TAB%]~
 
 OUTER_SET rak_lcase = RESOLVE_STR_REF(@586)
 OUTER_SET rak_ucase = RESOLVE_STR_REF(@157)
-APPEND ~racetext.2da~ ~RAKSHASA   128        %rak_lcase%       -1         %rak_ucase%          -1~ UNLESS ~RAKSHASA~
+APPEND ~racetext.2da~ ~RAKSHASA   128        %rak_lcase%       -1         %rak_ucase%          -1~ UNLESS ~^RAKSHASA[ %TAB%]~
 
 OUTER_SET _lcase = RESOLVE_STR_REF(@587)
 OUTER_SET _ucase = RESOLVE_STR_REF(@173)
-APPEND ~racetext.2da~ ~TROLL   129        %_lcase%       -1         %_ucase%          -1~ UNLESS ~TROLL~
+APPEND ~racetext.2da~ ~TROLL   129        %_lcase%       -1         %_ucase%          -1~ UNLESS ~^TROLL[ %TAB%]~
 
 OUTER_SET umberhulk_lcase = RESOLVE_STR_REF(@588)
 OUTER_SET umberhulk_ucase = RESOLVE_STR_REF(@175)
-APPEND ~racetext.2da~ ~UMBERHULK   130        %umberhulk_lcase%       -1         %umberhulk_ucase%          -1~ UNLESS ~UMBERHULK~
+APPEND ~racetext.2da~ ~UMBERHULK   130        %umberhulk_lcase%       -1         %umberhulk_ucase%          -1~ UNLESS ~^UMBERHULK[ %TAB%]~
 
 OUTER_SET sahuagin_lcase = RESOLVE_STR_REF(@589)
 OUTER_SET sahuagin_ucase = RESOLVE_STR_REF(@159)
-APPEND ~racetext.2da~ ~SAHUAGIN   131        %sahuagin_lcase%       -1         %sahuagin_ucase%          -1~ UNLESS ~SAHUAGIN~
+APPEND ~racetext.2da~ ~SAHUAGIN   131        %sahuagin_lcase%       -1         %sahuagin_ucase%          -1~ UNLESS ~^SAHUAGIN[ %TAB%]~
 
 OUTER_SET shadow_lcase = RESOLVE_STR_REF(@590)
 OUTER_SET shadow_ucase = RESOLVE_STR_REF(@163)
-APPEND ~racetext.2da~ ~SHADOW   132        %shadow_lcase%       -1         %shadow_ucase%          -1~ UNLESS ~SHADOW~
+APPEND ~racetext.2da~ ~SHADOW   132        %shadow_lcase%       -1         %shadow_ucase%          -1~ UNLESS ~^SHADOW[ %TAB%]~
 
 OUTER_SET spectre_lcase = RESOLVE_STR_REF(@591)
 OUTER_SET spectre_ucase = RESOLVE_STR_REF(@592)
-APPEND ~racetext.2da~ ~SPECTRE   133        %spectre_lcase%       -1         %spectre_ucase%          -1~ UNLESS ~SPECTRE~
+APPEND ~racetext.2da~ ~SPECTRE   133        %spectre_lcase%       -1         %spectre_ucase%          -1~ UNLESS ~^SPECTRE[ %TAB%]~
 
 OUTER_SET wraith_lcase = RESOLVE_STR_REF(@593)
 OUTER_SET wraith_ucase = RESOLVE_STR_REF(@594)
-APPEND ~racetext.2da~ ~WRAITH   134        %wraith_lcase%       -1         %wraith_ucase%          -1~ UNLESS ~WRAITH~
+APPEND ~racetext.2da~ ~WRAITH   134        %wraith_lcase%       -1         %wraith_ucase%          -1~ UNLESS ~^WRAITH[ %TAB%]~
 
 OUTER_SET kuotoa_lcase = RESOLVE_STR_REF(@595)
 OUTER_SET kuotoa_ucase = RESOLVE_STR_REF(@135)
-APPEND ~racetext.2da~ ~KUO-TOA   135        %kuotoa_lcase%       -1         %kuotoa_ucase%          -1~ UNLESS ~KUO-TOA~
+APPEND ~racetext.2da~ ~KUO-TOA   135        %kuotoa_lcase%       -1         %kuotoa_ucase%          -1~ UNLESS ~^KUO-TOA[ %TAB%]~
 
 OUTER_SET mist_lcase = RESOLVE_STR_REF(@596)
 OUTER_SET mist_ucase = RESOLVE_STR_REF(@597)
-APPEND ~racetext.2da~ ~MIST   136        %mist_lcase%       -1         %mist_ucase%          -1~ UNLESS ~MIST~
+APPEND ~racetext.2da~ ~MIST   136        %mist_lcase%       -1         %mist_ucase%          -1~ UNLESS ~^MIST[ %TAB%]~
 
 OUTER_SET cat_lcase = RESOLVE_STR_REF(@598)
 OUTER_SET cat_ucase = RESOLVE_STR_REF(@599)
-APPEND ~racetext.2da~ ~CAT   137        %cat_lcase%       -1         %cat_ucase%          -1~ UNLESS ~CAT~
+APPEND ~racetext.2da~ ~CAT   137        %cat_lcase%       -1         %cat_ucase%          -1~ UNLESS ~^CAT[ %TAB%]~
 
 OUTER_SET duergar_lcase = RESOLVE_STR_REF(@600)
 OUTER_SET duergar_ucase = RESOLVE_STR_REF(@601)
-APPEND ~racetext.2da~ ~DUERGAR   138        %duergar_lcase%       -1         %duergar_ucase%          -1~ UNLESS ~DUERGAR~
+APPEND ~racetext.2da~ ~DUERGAR   138        %duergar_lcase%       -1         %duergar_ucase%          -1~ UNLESS ~^DUERGAR[ %TAB%]~
 
 OUTER_SET mephit_lcase = RESOLVE_STR_REF(@602)
 OUTER_SET mephit_ucase = RESOLVE_STR_REF(@143)
-APPEND ~racetext.2da~ ~MEPHIT   139        %mephit_lcase%       -1         %mephit_ucase%          -1~ UNLESS ~MEPHIT~
+APPEND ~racetext.2da~ ~MEPHIT   139        %mephit_lcase%       -1         %mephit_ucase%          -1~ UNLESS ~^MEPHIT[ %TAB%]~
 
 OUTER_SET mimic_lcase = RESOLVE_STR_REF(@603)
 OUTER_SET mimic_ucase = RESOLVE_STR_REF(@604)
-APPEND ~racetext.2da~ ~MIMIC   140        %mimic_lcase%       -1         %mimic_ucase%          -1~ UNLESS ~MIMIC~
+APPEND ~racetext.2da~ ~MIMIC   140        %mimic_lcase%       -1         %mimic_ucase%          -1~ UNLESS ~^MIMIC[ %TAB%]~
 
 OUTER_SET imp_lcase = RESOLVE_STR_REF(@605)
 OUTER_SET imp_ucase = RESOLVE_STR_REF(@131)
-APPEND ~racetext.2da~ ~IMP   141        %imp_lcase%       -1         %imp_ucase%          -1~ UNLESS ~IMP~
+APPEND ~racetext.2da~ ~IMP   141        %imp_lcase%       -1         %imp_ucase%          -1~ UNLESS ~^IMP[ %TAB%]~
 
 OUTER_SET giant_lcase = RESOLVE_STR_REF(@606)
 OUTER_SET giant_ucase = RESOLVE_STR_REF(@107)
-APPEND ~racetext.2da~ ~GIANT   142        %giant_lcase%       -1         %giant_ucase%          -1~ UNLESS ~GIANT~
+APPEND ~racetext.2da~ ~GIANT   142        %giant_lcase%       -1         %giant_ucase%          -1~ UNLESS ~^GIANT[ %TAB%]~
 
 OUTER_SET orc_lcase = RESOLVE_STR_REF(@607)
 OUTER_SET orc_ucase = RESOLVE_STR_REF(@153)
-APPEND ~racetext.2da~ ~ORC   143        %orc_lcase%       -1         %orc_ucase%          -1~ UNLESS ~ORC~
+APPEND ~racetext.2da~ ~ORC   143        %orc_lcase%       -1         %orc_ucase%          -1~ UNLESS ~^ORC[ %TAB%]~
 
 OUTER_SET elemental_lcase = RESOLVE_STR_REF(@609)
 OUTER_SET elemental_ucase = RESOLVE_STR_REF(@93)
-APPEND ~racetext.2da~ ~ELEMENTAL   145        %elemental_lcase%       -1         %elemental_ucase%          -1~ UNLESS ~ELEMENTAL~
+APPEND ~racetext.2da~ ~ELEMENTAL   145        %elemental_lcase%       -1         %elemental_ucase%          -1~ UNLESS ~^ELEMENTAL[ %TAB%]~
 
 OUTER_SET dragon_lcase = RESOLVE_STR_REF(@610)
 OUTER_SET dragon_ucase = RESOLVE_STR_REF(@87)
-APPEND ~racetext.2da~ ~DRAGON   146        %dragon_lcase%       -1         %dragon_ucase%          -1~ UNLESS ~DRAGON~
+APPEND ~racetext.2da~ ~DRAGON   146        %dragon_lcase%       -1         %dragon_ucase%          -1~ UNLESS ~^DRAGON[ %TAB%]~
 
 OUTER_SET genie_lcase = RESOLVE_STR_REF(@611)
 OUTER_SET genie_ucase = RESOLVE_STR_REF(@103)
-APPEND ~racetext.2da~ ~GENIE   147        %genie_lcase%       -1         %genie_ucase%          -1~ UNLESS ~GENIE~
+APPEND ~racetext.2da~ ~GENIE   147        %genie_lcase%       -1         %genie_ucase%          -1~ UNLESS ~^GENIE[ %TAB%]~
 
 OUTER_SET zombie_lcase = RESOLVE_STR_REF(@612)
 OUTER_SET zombie_ucase = RESOLVE_STR_REF(@187)
-APPEND ~racetext.2da~ ~ZOMBIE   148        %zombie_lcase%       -1         %zombie_ucase%          -1~ UNLESS ~ZOMBIE~
+APPEND ~racetext.2da~ ~ZOMBIE   148        %zombie_lcase%       -1         %zombie_ucase%          -1~ UNLESS ~^ZOMBIE[ %TAB%]~
 
 OUTER_SET statue_lcase = RESOLVE_STR_REF(@613)
 OUTER_SET statue_ucase = RESOLVE_STR_REF(@614)
-APPEND ~racetext.2da~ ~STATUE   149        %statue_lcase%       -1         %statue_ucase%          -1~ UNLESS ~STATUE~
+APPEND ~racetext.2da~ ~STATUE   149        %statue_lcase%       -1         %statue_ucase%          -1~ UNLESS ~^STATUE[ %TAB%]~
 
 OUTER_SET lich_lcase = RESOLVE_STR_REF(@615)
 OUTER_SET lich_ucase = RESOLVE_STR_REF(@137)
-APPEND ~racetext.2da~ ~LICH   150        %lich_lcase%       -1         %lich_ucase%          -1~ UNLESS ~LICH~
+APPEND ~racetext.2da~ ~LICH   150        %lich_lcase%       -1         %lich_ucase%          -1~ UNLESS ~^LICH[ %TAB%]~
 
 OUTER_SET rabbit_lcase = RESOLVE_STR_REF(@616)
 OUTER_SET rabbit_ucase = RESOLVE_STR_REF(@617)
-APPEND ~racetext.2da~ ~RABBIT   151        %rabbit_lcase%       -1         %rabbit_ucase%          -1~ UNLESS ~RABBIT~
+APPEND ~racetext.2da~ ~RABBIT   151        %rabbit_lcase%       -1         %rabbit_ucase%          -1~ UNLESS ~^RABBIT[ %TAB%]~
 
 OUTER_SET githyanki_lcase = RESOLVE_STR_REF(@618)
 OUTER_SET githyanki_ucase = RESOLVE_STR_REF(@111)
-APPEND ~racetext.2da~ ~GITHYANKI   152        %githyanki_lcase%       -1         %githyanki_ucase%          -1~ UNLESS ~GITHYANKI~
+APPEND ~racetext.2da~ ~GITHYANKI   152        %githyanki_lcase%       -1         %githyanki_ucase%          -1~ UNLESS ~^GITHYANKI[ %TAB%]~
 
 OUTER_SET yuanti_lcase = RESOLVE_STR_REF(@619)
 OUTER_SET yuanti_ucase = RESOLVE_STR_REF(@185)
-APPEND ~racetext.2da~ ~YUANTI   154        %yuanti_lcase%       -1         %yuanti_ucase%          -1~ UNLESS ~YUANTI~
+APPEND ~racetext.2da~ ~YUANTI   154        %yuanti_lcase%       -1         %yuanti_ucase%          -1~ UNLESS ~^YUANTI[ %TAB%]~
 
 OUTER_SET demilich_lcase = RESOLVE_STR_REF(@620)
 OUTER_SET demilich_ucase = RESOLVE_STR_REF(@621)
-APPEND ~racetext.2da~ ~DEMILICH   155        %demilich_lcase%       -1         %demilich_ucase%          -1~ UNLESS ~DEMILICH~
+APPEND ~racetext.2da~ ~DEMILICH   155        %demilich_lcase%       -1         %demilich_ucase%          -1~ UNLESS ~^DEMILICH[ %TAB%]~
 
 OUTER_SET solar_lcase = RESOLVE_STR_REF(@622)
 OUTER_SET solar_ucase = RESOLVE_STR_REF(@623)
-APPEND ~racetext.2da~ ~SOLAR   156        %solar_lcase%       -1         %solar_ucase%          -1~ UNLESS ~SOLAR~
+APPEND ~racetext.2da~ ~SOLAR   156        %solar_lcase%       -1         %solar_ucase%          -1~ UNLESS ~^SOLAR[ %TAB%]~
 
 OUTER_SET antisolar_lcase = RESOLVE_STR_REF(@624)
 OUTER_SET antisolar_ucase = RESOLVE_STR_REF(@625)
-APPEND ~racetext.2da~ ~ANTISOLAR   157        %antisolar_lcase%       -1         %antisolar_ucase%          -1~ UNLESS ~ANTISOLAR~
+APPEND ~racetext.2da~ ~ANTISOLAR   157        %antisolar_lcase%       -1         %antisolar_ucase%          -1~ UNLESS ~^ANTISOLAR[ %TAB%]~
 
 OUTER_SET planetar_lcase = RESOLVE_STR_REF(@626)
 OUTER_SET planetar_ucase = RESOLVE_STR_REF(@627)
-APPEND ~racetext.2da~ ~PLANATAR   158        %planetar_lcase%       -1         %planetar_ucase%          -1~ UNLESS ~PLANATAR~
+APPEND ~racetext.2da~ ~PLANATAR   158        %planetar_lcase%       -1         %planetar_ucase%          -1~ UNLESS ~^PLANATAR[ %TAB%]~
 
 OUTER_SET darkplanetar_lcase = RESOLVE_STR_REF(@628)
 OUTER_SET darkplanetar_ucase = RESOLVE_STR_REF(@629)
-APPEND ~racetext.2da~ ~DARKPLANATAR   159        %darkplanetar_lcase%       -1         %darkplanetar_ucase%          -1~ UNLESS ~DARKPLANATAR~
+APPEND ~racetext.2da~ ~DARKPLANATAR   159        %darkplanetar_lcase%       -1         %darkplanetar_ucase%          -1~ UNLESS ~^DARKPLANATAR[ %TAB%]~
 
 OUTER_SET beetle_lcase = RESOLVE_STR_REF(@630)
 OUTER_SET beetle_ucase = RESOLVE_STR_REF(@631)
-APPEND ~racetext.2da~ ~BEETLE   160        %beetle_lcase%       -1         %beetle_ucase%          -1~ UNLESS ~BEETLE~
+APPEND ~racetext.2da~ ~BEETLE   160        %beetle_lcase%       -1         %beetle_ucase%          -1~ UNLESS ~^BEETLE[ %TAB%]~
 
 OUTER_SET goblin_lcase = RESOLVE_STR_REF(@632)
 OUTER_SET goblin_ucase = RESOLVE_STR_REF(@117)
-APPEND ~racetext.2da~ ~GOBLIN   161        %goblin_lcase%       -1         %goblin_ucase%          -1~ UNLESS ~GOBLIN~
+APPEND ~racetext.2da~ ~GOBLIN   161        %goblin_lcase%       -1         %goblin_ucase%          -1~ UNLESS ~^GOBLIN[ %TAB%]~
 
 OUTER_SET lizardfolk_lcase = RESOLVE_STR_REF(@633)
 OUTER_SET lizardfolk_ucase = RESOLVE_STR_REF(@139)
-APPEND ~racetext.2da~ ~LIZARDMAN   162        %lizardfolk_lcase%       -1         %lizardfolk_ucase%          -1~ UNLESS ~LIZARDMAN~
+APPEND ~racetext.2da~ ~LIZARDMAN   162        %lizardfolk_lcase%       -1         %lizardfolk_ucase%          -1~ UNLESS ~^LIZARDMAN[ %TAB%]~
 
 OUTER_SET myconid_lcase = RESOLVE_STR_REF(@634)
 OUTER_SET myconid_ucase = RESOLVE_STR_REF(@149)
-APPEND ~racetext.2da~ ~MYCONID   164        %myconid_lcase%       -1         %myconid_ucase%          -1~ UNLESS ~MYCONID~
+APPEND ~racetext.2da~ ~MYCONID   164        %myconid_lcase%       -1         %myconid_ucase%          -1~ UNLESS ~^MYCONID[ %TAB%]~
 
 OUTER_SET bugbear_lcase = RESOLVE_STR_REF(@635)
 OUTER_SET bugbear_ucase = RESOLVE_STR_REF(@636)
-APPEND ~racetext.2da~ ~BUGBEAR   165        %bugbear_lcase%       -1         %bugbear_ucase%          -1~ UNLESS ~BUGBEAR~
+ACTION_IF NOT GAME_IS ~iwdee~ BEGIN // this race id means something else in IWD:EE
+APPEND ~racetext.2da~ ~BUGBEAR   165        %bugbear_lcase%       -1         %bugbear_ucase%          -1~ UNLESS ~^BUGBEAR[ %TAB%]~
+END
 
 OUTER_SET feyr_lcase = RESOLVE_STR_REF(@637)
 OUTER_SET feyr_ucase = RESOLVE_STR_REF(@638)
-APPEND ~racetext.2da~ ~FEYR   166        %feyr_lcase%       -1         %feyr_ucase%          -1~ UNLESS ~FEYR~
+ACTION_IF NOT GAME_IS ~iwdee~ BEGIN // this race id means something else in IWD:EE
+APPEND ~racetext.2da~ ~FEYR   166        %feyr_lcase%       -1         %feyr_ucase%          -1~ UNLESS ~^FEYR[ %TAB%]~
+END
 
 OUTER_SET hookhorror_lcase = RESOLVE_STR_REF(@639)
 OUTER_SET hookhorror_ucase = RESOLVE_STR_REF(@640)
-APPEND ~racetext.2da~ ~HOOK_HORROR   167        %hookhorror_lcase%       -1         %hookhorror_ucase%          -1~ UNLESS ~HOOK_HORROR~
+ACTION_IF NOT GAME_IS ~iwdee~ BEGIN // this race id means something else in IWD:EE
+APPEND ~racetext.2da~ ~HOOK_HORROR   167        %hookhorror_lcase%       -1         %hookhorror_ucase%          -1~ UNLESS ~^HOOK_HORROR[ %TAB%]~
+END
 
 OUTER_SET shrieker_lcase = RESOLVE_STR_REF(@641)
 OUTER_SET shrieker_ucase = RESOLVE_STR_REF(@642)
-APPEND ~racetext.2da~ ~SHRIEKER   168        %shrieker_lcase%       -1         %shrieker_ucase%          -1~ UNLESS ~SHRIEKER~
+APPEND ~racetext.2da~ ~SHRIEKER   168        %shrieker_lcase%       -1         %shrieker_ucase%          -1~ UNLESS ~^SHRIEKER[ %TAB%]~
 
 OUTER_SET salamander_lcase = RESOLVE_STR_REF(@643)
 OUTER_SET salamander_ucase = RESOLVE_STR_REF(@161)
-APPEND ~racetext.2da~ ~SALAMANDER   169        %salamander_lcase%       -1         %salamander_ucase%          -1~ UNLESS ~SALAMANDER~
+APPEND ~racetext.2da~ ~SALAMANDER   169        %salamander_lcase%       -1         %salamander_ucase%          -1~ UNLESS ~^SALAMANDER[ %TAB%]~
 
 OUTER_SET bird_lcase = RESOLVE_STR_REF(@644)
 OUTER_SET bird_ucase = RESOLVE_STR_REF(@645)
-APPEND ~racetext.2da~ ~BIRD   170        %bird_lcase%       -1         %bird_ucase%          -1~ UNLESS ~BIRD~
+ACTION_IF NOT GAME_IS ~iwdee~ BEGIN // this race id means something else in IWD:EE
+APPEND ~racetext.2da~ ~BIRD   170        %bird_lcase%       -1         %bird_ucase%          -1~ UNLESS ~^BIRD[ %TAB%]~
+END
 
 OUTER_SET minotaur_lcase = RESOLVE_STR_REF(@646)
 OUTER_SET minotaur_ucase = RESOLVE_STR_REF(@147)
-APPEND ~racetext.2da~ ~MINOTAUR   171        %minotaur_lcase%       -1         %minotaur_ucase%          -1~ UNLESS ~MINOTAUR~
+APPEND ~racetext.2da~ ~MINOTAUR   171        %minotaur_lcase%       -1         %minotaur_ucase%          -1~ UNLESS ~^MINOTAUR[ %TAB%]~
 
 OUTER_SET drider_lcase = RESOLVE_STR_REF(@647)
 OUTER_SET drider_ucase = RESOLVE_STR_REF(@89)
-APPEND ~racetext.2da~ ~DRIDER   172        %drider_lcase%       -1         %drider_ucase%          -1~ UNLESS ~DRIDER~
+ACTION_IF NOT GAME_IS ~iwdee~ BEGIN // this race id means something else in IWD:EE
+APPEND ~racetext.2da~ ~DRIDER   172        %drider_lcase%       -1         %drider_ucase%          -1~ UNLESS ~^DRIDER[ %TAB%]~
+END
 
 OUTER_SET simulacrum_lcase = RESOLVE_STR_REF(@648)
 OUTER_SET simulacrum_ucase = RESOLVE_STR_REF(@649)
-APPEND ~racetext.2da~ ~SIMULACRUM   173        %simulacrum_lcase%       -1         %simulacrum_ucase%          -1~ UNLESS ~SIMULACRUM~
+ACTION_IF NOT GAME_IS ~iwdee~ BEGIN // this race id means something else in IWD:EE
+APPEND ~racetext.2da~ ~SIMULACRUM   173        %simulacrum_lcase%       -1         %simulacrum_ucase%          -1~ UNLESS ~^SIMULACRUM[ %TAB%]~
+END
 
 OUTER_SET harpy_lcase = RESOLVE_STR_REF(@650)
 OUTER_SET harpy_ucase = RESOLVE_STR_REF(@651)
-APPEND ~racetext.2da~ ~HARPY   174        %harpy_lcase%       -1         %harpy_ucase%          -1~ UNLESS ~HARPY~
+APPEND ~racetext.2da~ ~HARPY   174        %harpy_lcase%       -1         %harpy_ucase%          -1~ UNLESS ~^HARPY[ %TAB%]~
 
 OUTER_SET spectralundead_lcase = RESOLVE_STR_REF(@652)
 OUTER_SET spectralundead_ucase = RESOLVE_STR_REF(@653)
-APPEND ~racetext.2da~ ~SPECTRAL_UNDEAD   175        %spectralundead_lcase%       -1         %spectralundead_ucase%          -1~ UNLESS ~SPECTRAL_UNDEAD~
+APPEND ~racetext.2da~ ~SPECTRAL_UNDEAD   175        %spectralundead_lcase%       -1         %spectralundead_ucase%          -1~ UNLESS ~^SPECTRAL_UNDEAD[ %TAB%]~
 
 OUTER_SET shamblingmound_lcase = RESOLVE_STR_REF(@654)
 OUTER_SET shamblingmound_ucase = RESOLVE_STR_REF(@165)
-APPEND ~racetext.2da~ ~SHAMBLING_MOUND   176        %shamblingmound_lcase%       -1         %shamblingmound_ucase%          -1~ UNLESS ~SHAMBLING_MOUND~
+APPEND ~racetext.2da~ ~SHAMBLING_MOUND   176        %shamblingmound_lcase%       -1         %shamblingmound_ucase%          -1~ UNLESS ~^SHAMBLING_MOUND[ %TAB%]~
 
 OUTER_SET chimera_lcase = RESOLVE_STR_REF(@655)
 OUTER_SET chimera_ucase = RESOLVE_STR_REF(@656)
-APPEND ~racetext.2da~ ~CHIMERA   177        %chimera_lcase%       -1         %chimera_ucase%          -1~ UNLESS ~CHIMERA~
+APPEND ~racetext.2da~ ~CHIMERA   177        %chimera_lcase%       -1         %chimera_ucase%          -1~ UNLESS ~^CHIMERA[ %TAB%]~
 
 OUTER_SET halfdragon_lcase = RESOLVE_STR_REF(@657)
 OUTER_SET halfdragon_ucase = RESOLVE_STR_REF(@658)
-APPEND ~racetext.2da~ ~HALF_DRAGON   178        %halfdragon_lcase%       -1         %halfdragon_ucase%          -1~ UNLESS ~HALF_DRAGON~
+APPEND ~racetext.2da~ ~HALF_DRAGON   178        %halfdragon_lcase%       -1         %halfdragon_ucase%          -1~ UNLESS ~^HALF_DRAGON[ %TAB%]~
 
 OUTER_SET yeti_lcase = RESOLVE_STR_REF(@659)
 OUTER_SET yeti_ucase = RESOLVE_STR_REF(@183)
-APPEND ~racetext.2da~ ~YETI   179        %yeti_lcase%       -1         %yeti_ucase%          -1~ UNLESS ~YETI~
+APPEND ~racetext.2da~ ~YETI   179        %yeti_lcase%       -1         %yeti_ucase%          -1~ UNLESS ~^YETI[ %TAB%]~
 
 OUTER_SET keg_lcase = RESOLVE_STR_REF(@660)
 OUTER_SET keg_ucase = RESOLVE_STR_REF(@661)
-APPEND ~racetext.2da~ ~KEG   180        %keg_lcase%       -1         %keg_ucase%          -1~ UNLESS ~KEG~
+APPEND ~racetext.2da~ ~KEG   180        %keg_lcase%       -1         %keg_ucase%          -1~ UNLESS ~^KEG[ %TAB%]~
 
 OUTER_SET wisp_lcase = RESOLVE_STR_REF(@662)
 OUTER_SET wisp_ucase = RESOLVE_STR_REF(@663)
-APPEND ~racetext.2da~ ~WILL-O-WISP   181        %wisp_lcase%       -1         %wisp_ucase%          -1~ UNLESS ~WILL-O-WISP~
+APPEND ~racetext.2da~ ~WILL-O-WISP   181        %wisp_lcase%       -1         %wisp_ucase%          -1~ UNLESS ~^WILL-O-WISP[ %TAB%]~
 
 OUTER_SET mammal_lcase = RESOLVE_STR_REF(@664)
 OUTER_SET mammal_ucase = RESOLVE_STR_REF(@665)
-APPEND ~racetext.2da~ ~MAMMAL   182        %mammal_lcase%       -1         %mammal_ucase%          -1~ UNLESS ~MAMMAL~
+APPEND ~racetext.2da~ ~MAMMAL   182        %mammal_lcase%       -1         %mammal_ucase%          -1~ UNLESS ~^MAMMAL[ %TAB%]~
 
 OUTER_SET reptile_lcase = RESOLVE_STR_REF(@666)
 OUTER_SET reptile_ucase = RESOLVE_STR_REF(@667)
-APPEND ~racetext.2da~ ~REPTILE   183        %reptile_lcase%       -1         %reptile_ucase%          -1~ UNLESS ~REPTILE~
+APPEND ~racetext.2da~ ~REPTILE   183        %reptile_lcase%       -1         %reptile_ucase%          -1~ UNLESS ~^REPTILE[ %TAB%]~
 
 OUTER_SET treant_lcase = RESOLVE_STR_REF(@668)
 OUTER_SET treant_ucase = RESOLVE_STR_REF(@669)
-APPEND ~racetext.2da~ ~TREANT   184        %treant_lcase%       -1         %treant_ucase%          -1~ UNLESS ~TREANT~
+APPEND ~racetext.2da~ ~TREANT   184        %treant_lcase%       -1         %treant_ucase%          -1~ UNLESS ~^TREANT[ %TAB%]~
 
 OUTER_SET aasimar_lcase = RESOLVE_STR_REF(@556)
 OUTER_SET aasimar_ucase = RESOLVE_STR_REF(@557)
-APPEND ~racetext.2da~ ~AASIMAR   185        %aasimar_lcase%       -1         %aasimar_ucase%          -1~ UNLESS ~AASIMAR~
+APPEND ~racetext.2da~ ~AASIMAR   185        %aasimar_lcase%       -1         %aasimar_ucase%          -1~ UNLESS ~^AASIMAR[ %TAB%]~
 
 OUTER_SET ettin_lcase = RESOLVE_STR_REF(@670)
 OUTER_SET ettin_ucase = RESOLVE_STR_REF(@99)
-APPEND ~racetext.2da~ ~ETTIN   199        %ettin_lcase%       -1         %ettin_ucase%          -1~ UNLESS ~ETTIN~
+APPEND ~racetext.2da~ ~ETTIN   199        %ettin_lcase%       -1         %ettin_ucase%          -1~ UNLESS ~^ETTIN[ %TAB%]~
 
 OUTER_SET sword_lcase = RESOLVE_STR_REF(@671)
 OUTER_SET sword_ucase = RESOLVE_STR_REF(@672)
-APPEND ~racetext.2da~ ~SWORD   201        %sword_lcase%       -1         %sword_ucase%          -1~ UNLESS ~WYVERN~
+APPEND ~racetext.2da~ ~SWORD   201        %sword_lcase%       -1         %sword_ucase%          -1~ UNLESS ~^SWORD[ %TAB%]~
 
 OUTER_SET bow_lcase = RESOLVE_STR_REF(@673)
 OUTER_SET bow_ucase = RESOLVE_STR_REF(@674)
-APPEND ~racetext.2da~ ~BOW   202        %bow_lcase%       -1         %bow_ucase%          -1~ UNLESS ~BOW~
+APPEND ~racetext.2da~ ~BOW   202        %bow_lcase%       -1         %bow_ucase%          -1~ UNLESS ~^BOW[ %TAB%]~
 
 OUTER_SET crossbow_lcase = RESOLVE_STR_REF(@675)
 OUTER_SET crossbow_ucase = RESOLVE_STR_REF(@676)
-APPEND ~racetext.2da~ ~XBOW   203        %crossbow_lcase%       -1         %crossbow_ucase%          -1~ UNLESS ~XBOW~
+APPEND ~racetext.2da~ ~XBOW   203        %crossbow_lcase%       -1         %crossbow_ucase%          -1~ UNLESS ~^XBOW[ %TAB%]~
 
 OUTER_SET staff_lcase = RESOLVE_STR_REF(@677)
 OUTER_SET staff_ucase = RESOLVE_STR_REF(@678)
-APPEND ~racetext.2da~ ~STAFF   204        %staff_lcase%       -1         %staff_ucase%          -1~ UNLESS ~STAFF~
+APPEND ~racetext.2da~ ~STAFF   204        %staff_lcase%       -1         %staff_ucase%          -1~ UNLESS ~^STAFF[ %TAB%]~
 
 OUTER_SET sling_lcase = RESOLVE_STR_REF(@679)
 OUTER_SET sling_ucase = RESOLVE_STR_REF(@680)
-APPEND ~racetext.2da~ ~SLING   205        %sling_lcase%       -1         %sling_ucase%          -1~ UNLESS ~SLING~
+APPEND ~racetext.2da~ ~SLING   205        %sling_lcase%       -1         %sling_ucase%          -1~ UNLESS ~^SLING[ %TAB%]~
 
 OUTER_SET mace_lcase = RESOLVE_STR_REF(@681)
 OUTER_SET mace_ucase = RESOLVE_STR_REF(@682)
-APPEND ~racetext.2da~ ~MACE   206        %mace_lcase%       -1         %mace_ucase%          -1~ UNLESS ~MACE~
+APPEND ~racetext.2da~ ~MACE   206        %mace_lcase%       -1         %mace_ucase%          -1~ UNLESS ~^MACE[ %TAB%]~
 
 OUTER_SET dagger_lcase = RESOLVE_STR_REF(@683)
 OUTER_SET dagger_ucase = RESOLVE_STR_REF(@684)
-APPEND ~racetext.2da~ ~DAGGER   207        %dagger_lcase%       -1         %dagger_ucase%          -1~ UNLESS ~DAGGER~
+APPEND ~racetext.2da~ ~DAGGER   207        %dagger_lcase%       -1         %dagger_ucase%          -1~ UNLESS ~^DAGGER[ %TAB%]~
 
 OUTER_SET spear_lcase = RESOLVE_STR_REF(@685)
 OUTER_SET spear_ucase = RESOLVE_STR_REF(@686)
-APPEND ~racetext.2da~ ~SPEAR   208        %spear_lcase%       -1         %spear_ucase%          -1~ UNLESS ~SPEAR~
+APPEND ~racetext.2da~ ~SPEAR   208        %spear_lcase%       -1         %spear_ucase%          -1~ UNLESS ~^SPEAR[ %TAB%]~
 
 OUTER_SET fist_lcase = RESOLVE_STR_REF(@687)
 OUTER_SET fist_ucase = RESOLVE_STR_REF(@688)
-APPEND ~racetext.2da~ ~FIST   209        %fist_lcase%       -1         %fist_ucase%          -1~ UNLESS ~FIST~
+APPEND ~racetext.2da~ ~FIST   209        %fist_lcase%       -1         %fist_ucase%          -1~ UNLESS ~^FIST[ %TAB%]~

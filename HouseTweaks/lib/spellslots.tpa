@@ -38,9 +38,17 @@ COPY_EXISTING ~C0SLBARD.SPL~ OVERRIDE
 	LPF ALTER_EFFECT INT_VAR match_opcode = 326 match_special = 1 parameter2 = C0HTCHR silent = 1 END
 
 COPY_EXISTING ~C0SLSORC.SPL~ OVERRIDE
+	LPF DELETE_EFFECT INT_VAR silent = 1 match_opcode = 326 STR_VAR match_resource = C0SLSORZ END // no such spell
 	LPF ALTER_EFFECT INT_VAR match_opcode = 326 match_special = 1 parameter2 = C0HTCHR silent = 1 END
 
+// Charisma 21: +1 level 2 and 3 over Charisma 20 (it also gave a level 4 and a level 6 slot too early)
+COPY_EXISTING ~C0SLBAR5.SPL~ OVERRIDE
+	LPF ALTER_EFFECT INT_VAR match_opcode = 42 match_parameter1 = 2 match_parameter2 = 0b1100 parameter2 = 0b100 END
+	LPF ALTER_EFFECT INT_VAR match_opcode = 42 match_parameter1 = 1 match_parameter2 = 0b110000 parameter2 = 0b11000 END
+
 COPY_EXISTING ~C0SLDIVI.SPL~ OVERRIDE
+	// clear the bonuses when Wisdom (not Charisma) falls below 14
+	LPF ALTER_EFFECT INT_VAR match_opcode = 326 match_special = 0 parameter2 = 131 silent = 1 STR_VAR match_resource = C0SLWIS0 resource = C0SLDIV0 END
 	LPF ALTER_EFFECT INT_VAR match_opcode = 326 match_special = 1 parameter2 = C0HTWIS silent = 1 END
 
 COPY_EXISTING ~C0SLSHAM.SPL~ OVERRIDE

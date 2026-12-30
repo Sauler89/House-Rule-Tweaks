@@ -1,5 +1,6 @@
 BACKUP ~weidu_external/backup/HouseTweaks~
 AUTHOR ~Artemius_I~
+VERSION ~v3.5-fix1~
 ALWAYS
   INCLUDE ~%MOD_FOLDER%/lib/eet.tph~
   INCLUDE ~%MOD_FOLDER%/lib/functions.tph~
@@ -28,9 +29,7 @@ ACTION_IF (MOD_IS_INSTALLED ~EEEX/EEEX.TP2~ ~0~) AND (!FILE_EXISTS_IN_GAME ~C0PR
 
 INCLUDE ~%MOD_FOLDER%/eeex/profs_eeex.tpa~
 
-  END ELSE BEGIN
-
-  END
+END
 
 INCLUDE ~%MOD_FOLDER%/lib/proficiency.tpa~
 
@@ -89,10 +88,10 @@ SAY NAME2 ~Officer Zelas~
 BEGIN ~House Tweaks: Not-So-Indestructible Rats~ DESIGNATED 0015
 REQUIRE_PREDICATE (GAME_IS ~bgee eet~) ~This component must be installed on BG:EE.~
 COPY_EXISTING ~rat2.cre~ ~override~
-WRITE_SHORT 0x60 0
-WRITE_SHORT 0x61 0
-WRITE_SHORT 0x62 0
-WRITE_SHORT 0x63 0
+WRITE_BYTE 0x60 0 // slashing
+WRITE_BYTE 0x61 0 // crushing
+WRITE_BYTE 0x62 0 // piercing
+WRITE_BYTE 0x63 0 // missile
 
 BEGIN ~House Tweaks: Good-Aligned Roleplay Rewards (BG2:EE)~ DESIGNATED 0016
 REQUIRE_PREDICATE (GAME_IS ~bg2ee eet~) ~This component must be installed on BG2:EE.~
@@ -101,7 +100,8 @@ EXTEND_TOP ~udsac.bcs~ ~%MOD_FOLDER%/scripts/udsac.baf~
 COMPILE ~%MOD_FOLDER%/dialog/bg2/dialog.d~
 
 COPY_EXISTING ~WELTHER.CRE~ ~OVERRIDE/C0WELTHR.CRE~
-WRITE_ASCII SCRIPT_RACE ~~ #8
+WRITE_ASCII SCRIPT_RACE ~~ #8 // the original script makes him leave at once if ElgeaFree = 1
+WRITE_ASCII DEATHVAR ~C0WELTHR~ #32 // distinct from the original Welther
 
 BEGIN ~House Tweaks: Cloak of Dragomir only decreases stats in daylight~ DESIGNATED 0017
 REQUIRE_PREDICATE (GAME_IS ~bg2ee eet~) ~This component must be installed on BG2:EE.~
@@ -128,18 +128,18 @@ COPY_EXISTING ~OHHKORK1.SPL~ ~OVERRIDE~
 LPF ALTER_EFFECT INT_VAR match_opcode = 318 parameter2 = C0SADAY END
 
 BEGIN ~House Tweaks: Give Stat Bonuses to EENPCs in BG2 (except Hexxat)~ DESIGNATED 0018
-REQUIRE_PREDICATE (GAME_IS ~bg2ee~) ~This component must be installed on BG2:EE.~
+REQUIRE_PREDICATE (GAME_IS ~bg2ee eet~) ~This component must be installed on BG2:EE or EET.~
 INCLUDE ~%MOD_FOLDER%/lib/eenpcs.tpa~
 
 BEGIN ~House Tweaks: Useful Plot Items~ DESIGNATED 0019
-REQUIRE_PREDICATE (GAME_IS ~bg2ee~) ~This component must be installed on BG2:EE.~
+REQUIRE_PREDICATE (GAME_IS ~bg2ee eet~) ~This component must be installed on BG2:EE or EET.~
 INCLUDE ~%MOD_FOLDER%/lib/plotitems.tpa~
 
 BEGIN ~House Tweaks: Faster Troll Unconsciousness~ DESIGNATED 0020
 INCLUDE ~%MOD_FOLDER%/lib/trolls.tpa~
 
 BEGIN ~House Tweaks: Restore Reputation Increase Sound Effect for BG2~ DESIGNATED 0021
-REQUIRE_PREDICATE (GAME_IS ~bg2ee~) ~This component must be installed on BG2:EE.~
+REQUIRE_PREDICATE (GAME_IS ~bg2ee eet~) ~This component must be installed on BG2:EE or EET.~
 COPY ~%MOD_FOLDER%/Reputation/REPUP.WAV~ ~OVERRIDE~
 STRING_SET 19686 ~The Party's Reputation Has Increased~ [REPUP]
 
@@ -192,46 +192,52 @@ BEGIN ~Bastard Sword~ DESIGNATED 0028
 SUBCOMPONENT ~House Tweaks: Restored Blade of Aihonen Tweak~
 REQUIRE_PREDICATE (GAME_IS ~iwdee~) ~This component must be installed on IWD:EE.~
 COPY_EXISTING ~JHOSWD2.ITM~ OVERRIDE
-WRITE_SHORT 0x1e 1611454336 // unusable
+WRITE_LONG 0x1e 1611454336 // unusable (4-byte field)
 WRITE_SHORT 0x26 11 // strength
-WRITE_SHORT 0x31 89 // proficiency
-LPF ALTER_ITEM_HEADER INT_VAR dicenumber = 2 dicesize = 4 END
+WRITE_BYTE 0x31 89 // proficiency
+LPF ALTER_ITEM_HEADER INT_VAR header_type = 1 dicenumber = 2 dicesize = 4 END
 COPY_EXISTING ~JHOSWD3.ITM~ OVERRIDE
-WRITE_SHORT 0x1e 1611454336 // unusable
+WRITE_LONG 0x1e 1611454336 // unusable (4-byte field)
 WRITE_SHORT 0x26 11 // strength
-WRITE_SHORT 0x31 89 // proficiency
-LPF ALTER_ITEM_HEADER INT_VAR dicenumber = 2 dicesize = 4 END
+WRITE_BYTE 0x31 89 // proficiency
+LPF ALTER_ITEM_HEADER INT_VAR header_type = 1 dicenumber = 2 dicesize = 4 END
 
 BEGIN ~Two-Handed Sword~ DESIGNATED 0029
 SUBCOMPONENT ~House Tweaks: Restored Blade of Aihonen Tweak~
 REQUIRE_PREDICATE (GAME_IS ~iwdee~) ~This component must be installed on IWD:EE.~
 COPY_EXISTING ~JHOSWD2.ITM~ OVERRIDE
-WRITE_SHORT 0x1e 1611454336 // unusable
-WRITE_SHORT 0x18 47 // two-handed
+WRITE_LONG 0x1e 1611454336 // unusable (4-byte field)
+WRITE_LONG 0x18 (THIS BOR 0b10) // two-handed, keeps the other flags (e.g. magical)
 WRITE_SHORT 0x26 14 // strength
 WRITE_SHORT 0x22 12883 //animation
-WRITE_SHORT 0x31 93 // proficiency
+WRITE_BYTE 0x31 93 // proficiency
+LPF ALTER_ITEM_HEADER INT_VAR header_type = 1 dicenumber = 1 dicesize = 10 END
 COPY_EXISTING ~JHOSWD3.ITM~ OVERRIDE
-WRITE_SHORT 0x1e 1611454336 // unusable
-WRITE_SHORT 0x18 47 // two-handed
-WRITE_SHORT 0x26 11 // strength
+WRITE_LONG 0x1e 1611454336 // unusable (4-byte field)
+WRITE_LONG 0x18 (THIS BOR 0b10) // two-handed, keeps the other flags (e.g. magical)
+WRITE_SHORT 0x26 14 // strength
 WRITE_SHORT 0x22 12883 //animation
-WRITE_SHORT 0x31 93 // proficiency
-LPF ALTER_ITEM_HEADER INT_VAR dicenumber = 1 dicesize = 10 END
+WRITE_BYTE 0x31 93 // proficiency
+LPF ALTER_ITEM_HEADER INT_VAR header_type = 1 dicenumber = 1 dicesize = 10 END
 
 BEGIN ~House Tweaks: Frozen, Disintegrated and Petrified Creatures Drop Items when Shattered~ DESIGNATED 0030
 INCLUDE ~%MOD_FOLDER%/lib/frozen_stone_death.tpa~
 
 BEGIN ~House Tweaks: Low-level Charm spells e.g. Charm Person (or Mammal) no longer turn targets hostile after expiring~ DESIGNATED 0031
 
-COPY_EXISTING_REGEXP GLOB ~.+\.ITM~ ~override~
-	LPF CLONE_EFFECT INT_VAR match_opcode = 5 match_parameter2 = 1 parameter2 = 1 silent = 1 STR_VAR resource = C0SSKINV END
-
+// charm type 1 (target turns hostile) -> 0 (neutral); dire charm (types 2/3) is left alone
+COPY_EXISTING_REGEXP GLOB ~^.+\.itm$~ ~override~
+  READ_ASCII 0x00 sig (8)
+  PATCH_IF (~%sig%~ STR_EQ ~ITM V1  ~) BEGIN
+    LPF ALTER_EFFECT INT_VAR silent = 1 match_opcode = 5 match_parameter2 = 1 parameter2 = 0 END
+  END
 BUT_ONLY
 
-COPY_EXISTING_REGEXP GLOB ~.+\.SPL~ ~override~
-	LPF CLONE_EFFECT INT_VAR match_opcode = 5 match_parameter2 = 1 parameter2 = 1 silent = 1 STR_VAR resource = C0SSKINV END
-
+COPY_EXISTING_REGEXP GLOB ~^.+\.spl$~ ~override~
+  READ_ASCII 0x00 sig (8)
+  PATCH_IF (~%sig%~ STR_EQ ~SPL V1  ~) BEGIN // IWD:EE ships a malformed #BONECIR.SPL
+    LPF ALTER_EFFECT INT_VAR silent = 1 match_opcode = 5 match_parameter2 = 1 parameter2 = 0 END
+  END
 BUT_ONLY
 
 BEGIN ~2% chance per 5 points in Detect Traps, check once per second~ DESIGNATED 0032
@@ -264,23 +270,24 @@ INCLUDE ~%MOD_FOLDER%/lib/trap_detection.tpa~
 
 BEGIN ~House Tweaks: Remove all 'Hide in Shadows' Voice Cues~ DESIGNATED 0035
 
-COPY_EXISTING_REGEXP GLOB ~^.+\.cre$~ ~override~ 
-    SAY HIDDEN_IN_SHADOWS #-1 
-      BUT_ONLY
+COPY_EXISTING_REGEXP GLOB ~^.+\.cre$~ ~override~
+  PATCH_IF (SOURCE_SIZE > 0x2d3) BEGIN // avoid crashing on empty creatures
+    SAY HIDDEN_IN_SHADOWS #-1
+  END
+BUT_ONLY
 	  
 BEGIN ~House Tweaks: Remove all 'Set Traps' Voice Cues~ DESIGNATED 0036
 
-COPY_EXISTING_REGEXP GLOB ~^.+\.cre$~ ~override~ 
-    SAY SET_A_TRAP #-1 
-      BUT_ONLY
+COPY_EXISTING_REGEXP GLOB ~^.+\.cre$~ ~override~
+  PATCH_IF (SOURCE_SIZE > 0x2d3) BEGIN // avoid crashing on empty creatures
+    SAY SET_A_TRAP #-1
+  END
+BUT_ONLY
 	  
 BEGIN ~House Tweaks: Make Helmets Invisible on Mage Avatars~ DESIGNATED 0037
 
 ACTION_FOR_EACH mage_avatar IN 6200 6201 6202 6204 6205 6210 6211 6212 6214 6215 BEGIN
-COPY_EXISTING ~%mage_avatar%.ini~   ~override~ // Lua file read by EEex, provided by Bubbs and further edited by myself
-///////////////////////////////////////////////////////////////////////////
-// Update lua file                                                       //
-///////////////////////////////////////////////////////////////////////////
+COPY_EXISTING ~%mage_avatar%.ini~ ~override~
   LPF REPLACE_MULTILINE
     INT_VAR
     strict = 1
@@ -321,12 +328,15 @@ INCLUDE ~%MOD_FOLDER%/lib/trap_activation.tpa~
 BEGIN ~No restrictions~ DESIGNATED 0042
 SUBCOMPONENT ~House Tweaks: Set Traps in Enemy Range~
 
-COPY_EXISTING_REGEXP GLOB ~^.+\.spl$~ ~override~ 
-    LPF CLONE_EFFECT INT_VAR match_opcode = 252 insert_point = 0 opcode = 177 parameter1 = 0 parameter2 = 2 timing = 1 probability = 100 silent = 1 STR_VAR resource = C0TRAPE2 END 
+COPY_EXISTING_REGEXP GLOB ~^.+\.spl$~ ~override~
+  READ_ASCII 0x00 sig (8)
+  PATCH_IF (~%sig%~ STR_EQ ~SPL V1  ~) BEGIN // IWD:EE ships a malformed #BONECIR.SPL
+    LPF CLONE_EFFECT INT_VAR match_opcode = 252 insert_point = 0 opcode = 177 parameter1 = 0 parameter2 = 2 timing = 1 probability = 100 silent = 1 STR_VAR resource = C0TRAPE2 END
     LPF CLONE_EFFECT INT_VAR match_opcode = 252 insert_point = 0 opcode = 262 parameter1 = 0 parameter2 = 1 timing = 0 duration = 2 probability = 100 silent = 1 END
     LPF CLONE_EFFECT INT_VAR match_opcode = 252 insert_point = 0 opcode = 165 parameter1 = 0 parameter2 = 0 timing = 0 duration = 1 probability = 100 silent = 1 END
     LPF ALTER_EFFECT INT_VAR match_opcode = 252 timing = 4 duration = 1 silent = 1 END
-      BUT_ONLY
+  END
+BUT_ONLY
 
 COPY ~%MOD_FOLDER%/SPELLS/C0TRAPE2.EFF~ ~OVERRIDE~
 COPY ~%MOD_FOLDER%/SPELLS/C0TRAPEY.CRE~ ~OVERRIDE~
@@ -337,30 +347,34 @@ COMPILE	~%MOD_FOLDER%/SCRIPTS/C0TRAPEY.BAF~
 BEGIN ~Set Traps in enemy range if invisible, does not break stealth~ DESIGNATED 0043
 SUBCOMPONENT ~House Tweaks: Set Traps in Enemy Range~
 
-COPY_EXISTING_REGEXP GLOB ~^.+\.spl$~ ~override~ 
-  READ_BYTE 0x19 breakinvis
-PATCH_IF (SOURCE_SIZE > 0x72) BEGIN
+COPY_EXISTING_REGEXP GLOB ~^.+\.spl$~ ~override~
+  READ_ASCII 0x00 sig (8)
+  PATCH_IF (~%sig%~ STR_EQ ~SPL V1  ~) BEGIN
+    SET sets_trap = 0
     READ_LONG  0x64 abilities_off
     READ_SHORT 0x68 num_abilities
     READ_LONG  0x6a effects_off
     FOR (i = 0; i < num_abilities; i += 1) BEGIN
       READ_SHORT (abilities_off + 0x28*i + 0x1e) num_features
       READ_SHORT (abilities_off + 0x28*i + 0x20) features_ind
-      SET missing_effect = 1
       FOR (j = 0; j < num_features; j += 1) BEGIN
         READ_SHORT (effects_off + 0x30*(features_ind + j)) opcode
-  PATCH_IF (opcode = 252) BEGIN
-    WRITE_BYTE 0x19 (breakinvis BAND 0b11111101)
-    LPF CLONE_EFFECT INT_VAR match_opcode = 252 insert_point = 0 opcode = 318 parameter1 = 16 parameter2 = 139 timing = 10 duration = 1 probability = 100 silent = 1 STR_VAR resource = C0TRAPEY END
-    LPF CLONE_EFFECT INT_VAR match_opcode = 252 insert_point = 0 opcode = 177 parameter1 = 0 parameter2 = 2 timing = 1 probability = 100 silent = 1 STR_VAR resource = C0TRAPE2 END 
-    LPF CLONE_EFFECT INT_VAR match_opcode = 252 insert_point = 0 opcode = 177 parameter1 = 0 parameter2 = 2 timing = 0 duration = 2 probability = 100 silent = 1 STR_VAR resource = C0TRAPEY END
-    LPF CLONE_EFFECT INT_VAR match_opcode = 252 insert_point = 0 opcode = 165 parameter1 = 0 parameter2 = 0 timing = 0 duration = 1 probability = 100 silent = 1 END
-    LPF ALTER_EFFECT INT_VAR match_opcode = 252 timing = 4 duration = 1 silent = 1 END
+        PATCH_IF (opcode = 252) BEGIN
+          SET sets_trap = 1
+        END
+      END
     END
+    // patch once per spell: the functions already cover every ability
+    PATCH_IF (sets_trap = 1) BEGIN
+      WRITE_BYTE 0x19 (THIS BAND 0b11111101)
+      LPF CLONE_EFFECT INT_VAR match_opcode = 252 insert_point = 0 opcode = 318 parameter1 = 16 parameter2 = 139 timing = 10 duration = 1 probability = 100 silent = 1 STR_VAR resource = C0TRAPEY END
+      LPF CLONE_EFFECT INT_VAR match_opcode = 252 insert_point = 0 opcode = 177 parameter1 = 0 parameter2 = 2 timing = 1 probability = 100 silent = 1 STR_VAR resource = C0TRAPE2 END
+      LPF CLONE_EFFECT INT_VAR match_opcode = 252 insert_point = 0 opcode = 177 parameter1 = 0 parameter2 = 2 timing = 0 duration = 2 probability = 100 silent = 1 STR_VAR resource = C0TRAPEY END
+      LPF CLONE_EFFECT INT_VAR match_opcode = 252 insert_point = 0 opcode = 165 parameter1 = 0 parameter2 = 0 timing = 0 duration = 1 probability = 100 silent = 1 END
+      LPF ALTER_EFFECT INT_VAR match_opcode = 252 timing = 4 duration = 1 silent = 1 END
     END
-    END
-    END
-      BUT_ONLY
+  END
+BUT_ONLY
 
 COPY ~%MOD_FOLDER%/SPELLS/C0TRAPEY.EFF~ ~OVERRIDE~
 COPY ~%MOD_FOLDER%/SPELLS/C0TRAPE2.EFF~ ~OVERRIDE~
@@ -374,7 +388,7 @@ REQUIRE_PREDICATE (GAME_IS ~bg2ee eet~) ~This component must be installed on BG2
 
 COMPILE	~%MOD_FOLDER%/Dialog/bg2/thief_stronghold.d~
 EXTEND_TOP ~ar0322.bcs~ ~%MOD_FOLDER%/scripts/ar0322.baf~
-EXTEND_TOP ~baldur.bcs~ ~%MOD_FOLDER%/scripts/thief_stronghold.baf~
+EXTEND_TOP ~baldur.bcs~ ~%MOD_FOLDER%/scripts/thief_stronghold.baf~ EVAL // chapter numbers differ on EET
 
 BEGIN ~House Tweaks: Rest on Travel (Experimental)~ DESIGNATED 0046
 
@@ -386,12 +400,9 @@ END
 END
 
 BEGIN ~House Tweaks (EEex): Use Special Ability Button to switch Turn Undead and Thieving Button for Cleric/Thieves~ DESIGNATED 0048
-
-ACTION_IF (MOD_IS_INSTALLED ~EEEX/EEEX.TP2~ ~0~) BEGIN
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~EEEX/EEEX.TP2~ ~0~) ~This component requires EEex.~
 
 COPY ~%MOD_FOLDER%/lua/m_c0ct.lua~ ~override~
-
-  END
 
 BEGIN ~House Tweaks: Delayed Post-20th Level Experience Progression~ DESIGNATED 0049
 

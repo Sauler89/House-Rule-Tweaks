@@ -41,127 +41,62 @@ COPY_EXISTING_REGEXP GLOB ~.*\.itm~ ~override~ //copies all item files
   END
 BUT_ONLY
 
-// CLERICS
-ACTION_CLEAR_ARRAY weapprof_cols
-ACTION_DEFINE_ASSOCIATIVE_ARRAY weapprof_cols BEGIN 6 => 6 13 => 13 17 => 17 18 => 18 20 => 20 21 => 21 END // bogstandard fighter
+///////////////////////////////////////////////////////////////////////////
+// Raises (never lowers) the maximum of one proficiency for the base      //
+// classes given by column name and for every kit of the given class ids  //
+///////////////////////////////////////////////////////////////////////////
+DEFINE_ACTION_FUNCTION HT_RAISE_WEAPPROF
+  INT_VAR
+    stars = 1
+  STR_VAR
+    prof = ~~        // ID column of weapprof.2da
+    base_classes = ~~ // column names, each one between | and |
+    kit_classes = ~~  // CLASS column of kitlist.2da, each one between | and |
+BEGIN
+  ACTION_CLEAR_ARRAY ht_columns
+  COPY_EXISTING - ~kitlist.2da~ ~override~
+    COUNT_2DA_ROWS 9 rows
+    FOR (row = 0; row < rows; ++row) BEGIN
+      READ_2DA_ENTRY row 8 9 class
+      PATCH_IF (~%kit_classes%~ STRING_CONTAINS_REGEXP ~|%class%|~ = 0) BEGIN
+        READ_2DA_ENTRY row 1 9 kitname
+        TO_UPPER kitname
+        SET $ht_columns(~%kitname%~) = 1
+      END
+    END
 
-COPY_EXISTING ~kitlist.2da~ ~override~
-  COUNT_2DA_ROWS 9 rows
-  FOR (row = 0 ; row < rows ; ++row) BEGIN
-    READ_2DA_ENTRY row 8 9 class
-    PATCH_IF ((IS_AN_INT class) AND ((class = 3) OR (class = 14) OR (class = 15))) BEGIN
-      READ_2DA_ENTRY row 1 9 kitname
-      DEFINE_ASSOCIATIVE_ARRAY weapprof_cols_kitnames BEGIN ~%kitname%~ => ~%kitname%~ END
-    END
-  END
-  BUT_ONLY   
-      
-COPY_EXISTING ~weapprof.2da~  ~override~
-  COUNT_2DA_COLS col_count
-  SET col_check = col_count - 1
-  COUNT_2DA_COLS col_count
-  PATCH_PHP_EACH weapprof_cols_kitnames AS match_name => foo BEGIN
-    FOR (column = 0; column < col_check; ++column) BEGIN
-      READ_2DA_ENTRY 0 column col_check name
-      PATCH_IF ("%name%" STRING_COMPARE_CASE "%match_name%" = 0) BEGIN
-        SET column += 1 // row with names has an empty entry for the first column
-        DEFINE_ASSOCIATIVE_ARRAY weapprof_cols BEGIN ~%column%~ => ~%column%~ END
-        SET column = col_count // kill loop
+  COPY_EXISTING ~weapprof.2da~ ~override~
+    COUNT_2DA_COLS cols
+    COUNT_2DA_ROWS cols rows
+    FOR (col = 1; col < cols; ++col) BEGIN
+      READ_2DA_ENTRY 0 (col - 1) (cols - 1) name // the header has no label of its own
+      TO_UPPER name
+      PATCH_IF (VARIABLE_IS_SET $ht_columns(~%name%~) OR ~%base_classes%~ STRING_CONTAINS_REGEXP ~|%name%|~ = 0) BEGIN
+        FOR (row = 0; row < rows; ++row) BEGIN
+          READ_2DA_ENTRY row 1 cols id
+          PATCH_IF (~%id%~ STR_EQ ~%prof%~) BEGIN
+            READ_2DA_ENTRY row col cols current
+            PATCH_IF (IS_AN_INT current AND current < stars) BEGIN
+              SET_2DA_ENTRY row col cols stars
+            END
+          END
+        END
       END
     END
-  END
-  PATCH_PHP_EACH weapprof_cols AS column => foo BEGIN
-    FOR (row = 2; row < 32; ++row) BEGIN
-      READ_2DA_ENTRY row column col_count stars
-      PATCH_IF (stars = 0) BEGIN
-        SET_2DA_ENTRY 23 column col_count 1
-      END
-    END
-  END
-  PRETTY_PRINT_2DA
+    PRETTY_PRINT_2DA
   BUT_ONLY
-  
-COPY_EXISTING ~kitlist.2da~ ~override~
-  COUNT_2DA_ROWS 9 rows
-  FOR (row = 0 ; row < rows ; ++row) BEGIN
-    READ_2DA_ENTRY row 8 9 class
-    PATCH_IF ((IS_AN_INT class) AND ((class = 8) OR (class = 17) OR (class = 18))) BEGIN
-      READ_2DA_ENTRY row 1 9 kitname
-      DEFINE_ASSOCIATIVE_ARRAY weapprof_cols_kitnames BEGIN ~%kitname%~ => ~%kitname%~ END
-    END
-  END
-  BUT_ONLY   
-      
-COPY_EXISTING ~weapprof.2da~  ~override~
-  COUNT_2DA_COLS col_count
-  SET col_check = col_count - 1
-  COUNT_2DA_COLS col_count
-  PATCH_PHP_EACH weapprof_cols_kitnames AS match_name => foo BEGIN
-    FOR (column = 0; column < col_check; ++column) BEGIN
-      READ_2DA_ENTRY 0 column col_check name
-      PATCH_IF ("%name%" STRING_COMPARE_CASE "%match_name%" = 0) BEGIN
-        SET column += 1 // row with names has an empty entry for the first column
-        DEFINE_ASSOCIATIVE_ARRAY weapprof_cols BEGIN ~%column%~ => ~%column%~ END
-        SET column = col_count // kill loop
-      END
-    END
-  END
-  PATCH_PHP_EACH weapprof_cols AS column => foo BEGIN
-    FOR (row = 2; row < 32; ++row) BEGIN
-      READ_2DA_ENTRY row column col_count stars
-      PATCH_IF (stars = 0) BEGIN
-        SET_2DA_ENTRY 23 column col_count 2
-      END
-    END
-  END
-  PRETTY_PRINT_2DA
-  BUT_ONLY
-  
-// MAGES
-ACTION_CLEAR_ARRAY weapprof_cols
-ACTION_DEFINE_ASSOCIATIVE_ARRAY weapprof_cols BEGIN 4 => 4 END // bogstandard fighter
+END
 
-COPY_EXISTING ~kitlist.2da~ ~override~
-  COUNT_2DA_ROWS 9 rows
-  FOR (row = 0 ; row < rows ; ++row) BEGIN
-    READ_2DA_ENTRY row 8 9 class
-    PATCH_IF ((IS_AN_INT class) AND ((class = 1) OR (class = 19))) BEGIN
-      READ_2DA_ENTRY row 1 9 kitname
-      DEFINE_ASSOCIATIVE_ARRAY weapprof_cols_kitnames BEGIN ~%kitname%~ => ~%kitname%~ END
-    END
-  END
-  BUT_ONLY   
-      
-COPY_EXISTING ~weapprof.2da~  ~override~
-  COUNT_2DA_COLS col_count
-  SET col_check = col_count - 1
-  COUNT_2DA_COLS col_count
-  PATCH_PHP_EACH weapprof_cols_kitnames AS match_name => foo BEGIN
-    FOR (column = 0; column < col_check; ++column) BEGIN
-      READ_2DA_ENTRY 0 column col_check name
-      PATCH_IF ("%name%" STRING_COMPARE_CASE "%match_name%" = 0) BEGIN
-        SET column += 1 // row with names has an empty entry for the first column
-        DEFINE_ASSOCIATIVE_ARRAY weapprof_cols BEGIN ~%column%~ => ~%column%~ END
-        SET column = col_count // kill loop
-      END
-    END
-  END
-  PATCH_PHP_EACH weapprof_cols AS column => foo BEGIN
-    FOR (row = 2; row < 32; ++row) BEGIN
-      READ_2DA_ENTRY row column col_count stars
-      PATCH_IF (stars = 0) BEGIN
-        SET_2DA_ENTRY 17 column col_count 1
-        SET_2DA_ENTRY 23 column col_count 1
-        SET_2DA_ENTRY 28 column col_count 1
-        SET_2DA_ENTRY 30 column col_count 1
-      END
-    END
-  END
-  PRETTY_PRINT_2DA
-  BUT_ONLY
-  
+// CLERICS: crossbows. One slot, or two when multi-classed with a warrior, like their other weapons
+LAF HT_RAISE_WEAPPROF INT_VAR stars = 1 STR_VAR prof = ~103~ base_classes = ~|CLERIC|CLERIC_MAGE|CLERIC_THIEF|~ kit_classes = ~|3|14|15|~ END
+LAF HT_RAISE_WEAPPROF INT_VAR stars = 2 STR_VAR prof = ~103~ base_classes = ~|FIGHTER_CLERIC|FIGHTER_MAGE_CLERIC|CLERIC_RANGER|~ kit_classes = ~|8|17|18|~ END
 
-ACTION_IF (FILE_EXISTS_IN_GAME ~EEex_Actionbar.lua~) BEGIN
+// MAGES: clubs, crossbows, two-handed and single weapon styles
+ACTION_FOR_EACH mage_prof IN 115 103 111 113 BEGIN
+  LAF HT_RAISE_WEAPPROF INT_VAR stars = 1 STR_VAR prof = EVAL ~%mage_prof%~ base_classes = ~|MAGE|SORCERER|~ kit_classes = ~|1|19|~ END
+END
+
+ACTION_IF (FILE_EXISTS_IN_GAME ~C0PR#CL.SPL~) BEGIN // only with EEex
 
 COPY_EXISTING ~C0PR#CL.spl~ ~override/C0PR#CL.SPL~
     LPF ADD_SPELL_EFFECT INT_VAR opcode = 326 target = 1 parameter1 = IDS_OF_SYMBOL (~CLASS~ ~CLERIC_ALL~) parameter2 = 105 STR_VAR resource = C0PR#103 END
@@ -170,7 +105,4 @@ COPY_EXISTING ~C0PR#CL.spl~ ~override/C0PR#CL.SPL~
     LPF ADD_SPELL_EFFECT INT_VAR opcode = 326 target = 1 parameter1 = IDS_OF_SYMBOL (~CLASS~ ~SORCERER~) parameter2 = 105 STR_VAR resource = C0PR#115 END // CLUB
     LPF ADD_SPELL_EFFECT INT_VAR opcode = 326 target = 1 parameter1 = IDS_OF_SYMBOL (~CLASS~ ~SORCERER~) parameter2 = 105 STR_VAR resource = C0PR#103 END // XBOW
 
-  END ELSE BEGIN
-
-  END
-  
+END
