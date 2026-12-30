@@ -33,7 +33,7 @@ Based on upstream `2a9bdef` (2026-05-30). Component numbers are unchanged.
 - **#40 Turn Undead**: unkitted paladins included.
 - **#41 Trap Activation**: no longer resets lock difficulties and secret doors.
 - **#43**: spells with several abilities are patched once.
-- **#44 Thief Stronghold**: the gold left with Jariel is now spent (it was endless), exact amounts are enough, deposits need the gold, chapters are right on EET.
+- **#44 Thief Stronghold**: the gold left with Jariel is now spent (it was endless), exact amounts are enough, deposits need the gold, chapters are right on EET. When the quartermaster has already named his price, each of the four amounts is used in its own case (all four tested `RandomCost` = 1, so with the other values the guild was lost although Jariel had the money; the order 500, 900, 300, 1000 is deduced from the random blocks, not checked in game). The first quota is covered too.
 - **#49 XP Progression**: levels 1-20 are left alone (IWD:EE druids were changed from level 15); druids are no longer turned into a second CLERIC row. Levels missing from the original table are filled with an unreachable value instead of -1.
 - **#51 Persistent Visuals**: only removes glows from spells where they last at least 300 seconds.
 
