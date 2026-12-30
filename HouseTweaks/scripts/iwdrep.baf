@@ -33,3 +33,14 @@ THEN
 	DisplayStringNoNameDlg(Myself,~Your name will be remembered and honored for your skill and wit in conquering the Trials of the Luremaster.~)
 	SetGlobal("C0_Luremaster_Rep","GLOBAL",1)
 END
+
+// REPUTATION FOR RESCUING EGENIA
+
+IF
+	Global("C0_Egenia_Thanked","GLOBAL",1)
+	Global("C0_Egenia_Rep","GLOBAL",0)
+THEN
+  RESPONSE #100
+	ReputationInc(1)
+	SetGlobal("C0_Egenia_Rep","GLOBAL",1)
+END

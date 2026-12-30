@@ -27,6 +27,9 @@ ACTION_FOR_EACH description IN
           GET_STRREF %druid_desc% druid_text
           INNER_PATCH_SAVE druid_text ~%druid_text%~ BEGIN
             REPLACE_TEXTUALLY ~%old_druid%~ ~%new_druid%~
+            // IWD:EE lists one form per line
+            REPLACE_TEXTUALLY ~May Shapeshift into a winter wolf once per day\.~ ~May use Wild Shape once per day.~
+            REPLACE_TEXTUALLY ~May Shapeshift into a \(boring beetle\|polar bear\) once per day\.~ ~May use Wild Shape one additional time per day.~
           END
           INNER_ACTION BEGIN
             STRING_SET_EVALUATE ~%druid_desc%~ ~%druid_text%~
@@ -35,7 +38,7 @@ ACTION_FOR_EACH description IN
 //AVENGER
         PATCH_IF "%row_name%" STRING_EQUAL_CASE "AVENGER" BEGIN
           READ_2DA_ENTRY index 4 col_count avenger_desc
-          SPRINT old_avenger ~May Shapeshift into the form of a sword spider, baby wyvern, and fire salamander in addition to the normal shapeshifting abilities.~
+          SPRINT old_avenger ~May Shapeshift into the form of a sword spider, baby wyvern, and fire salamander,? in addition to the normal shapeshifting abilities.~
           SPRINT new_avenger ~May Wild Shape into the form of a winter wolf, baby wyvern, and fire salamander in addition to the normal shapeshifting abilities.~
           GET_STRREF %avenger_desc% avenger_text
           INNER_PATCH_SAVE avenger_text ~%avenger_text%~ BEGIN
@@ -79,6 +82,15 @@ COPY ~%MOD_FOLDER%/spells/c0hrwol2.eff~ ~override~
 //////////////////////////////////////
 
 // REMOVE ORIGINAL SHAPESHIFTING SPELLS FROM DRUIDS
+
+// IWD:EE druids have other animal forms: winter wolf (level 5), boring beetle (7) and
+// polar bear (9). Its elemental forms (11, 13 and 15) are left alone.
+ACTION_IF GAME_IS ~iwdee~ BEGIN
+  COPY_EXISTING ~CLABDR01.2DA~ ~override~
+    REPLACE_TEXTUALLY ~GA_SPCL10[178]~ ~GA_C0WSHAP~
+  COPY_EXISTING ~CLABDR04.2DA~ ~override~
+    REPLACE_TEXTUALLY ~GA_SPCL10[178]~ ~GA_C0WSHA2~
+END
 
 COPY_EXISTING ~CLABDR04.2DA~ ~OVERRIDE~
   REPLACE_TEXTUALLY ~GA_SPCL611~ ~GA_C0WSHA2~

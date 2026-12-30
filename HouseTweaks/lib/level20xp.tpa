@@ -20,7 +20,7 @@ COPY_EXISTING ~xplevel.2da~ ~override~
             END
           END ELSE PATCH_IF (row > 2) BEGIN // content
             FOR (; col < 51; ++col) BEGIN
-              TEXT_SPRINT line ~%line% %default%~
+              TEXT_SPRINT line ~%line% 99999999~ // out of reach, like the last level of the game: never -1
               SET num_added += 1
             END
           END

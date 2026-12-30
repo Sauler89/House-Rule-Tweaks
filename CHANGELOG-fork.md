@@ -14,7 +14,7 @@ Based on upstream `2a9bdef` (2026-05-30). Component numbers are unchanged.
 
 ### Wrong results
 - **#16 Roleplay Rewards**: the dialogues of Welther, Aesgareth and the statue of Demogorgon showed component names instead of their lines (text taken from the wrong .tra file). Refusing Aesgareth's deal no longer gives the deck for free. The messenger has his own death variable (upstream issue #2).
-- **#2 Shapeshifting**: wolf bites cast the shapeshift spell on the target instead of the knockdown (restored from v1.2); bear hug damage added where `OHRHUG` is missing (IWD:EE); water elemental 30% instead of 100% missile resistance; earth elemental strength bonus starts at level 15; no longer copies every .2da of the game to override.
+- **#2 Shapeshifting**: on IWD:EE druids never received Wild Shape and avengers lost their own forms for nothing, because the game uses other abilities: winter wolf, boring beetle and polar bear are now replaced by three uses of it; wolf bites cast the shapeshift spell on the target instead of the knockdown (restored from v1.2); bear hug damage added where `OHRHUG` is missing (IWD:EE); water elemental 30% instead of 100% missile resistance; earth elemental strength bonus starts at level 15; no longer copies every .2da of the game to override.
 - **#3 Racial Bonuses**: gnomes get the documented +10% Find Traps (was +20%); with the Artisan's Kitpack multi-class humans the description no longer says that humans may not multi-class.
 - **#4 Proficiencies**: single-class clerics, cleric/mages and cleric/thieves get one slot in crossbows, as in their other weapons (was two, but one for their kits); existing higher values are never lowered. With EEex, sorcerers can use the weapons of mages.
 - **#6 Racial Proficiency** (with #4 and EEex): shortbow proficiency was given by the short sword spell.
@@ -23,7 +23,8 @@ Based on upstream `2a9bdef` (2026-05-30). Component numbers are unchanged.
 - **#1, #22**: golem description; rows for orcs, goblins and swords were never added; races with a different meaning in IWD:EE are skipped there.
 - **#12 Spell Slots**: rangers and paladins lose the bonus when Wisdom (not Charisma) drops, using a spell that exists; bards with 21 Charisma follow the documented table.
 - **#15**: resistances written as bytes, no longer spilling into the next field.
-- **#24 IWD Soundsets**: 10 sound names that did not exist now point to the files shipped with the mod.
+- **#24 IWD Soundsets**: 10 sound names that did not exist now point to the files shipped with the mod; four misspelled creature names fixed (Purvis, Vaarglan and an elven cleric stayed silent).
+- **#25 IWD Reputation**: 8 of the 10 dialogue changes used numbers that do not exist and were silently ignored, so those quests gave no reputation; the thanks for Egenia, which can be repeated, count once.
 - **#27 Experience Books**: the first book gave 9,524 XP instead of 10,000.
 - **#28, #29 Blade of Aihonen**: usability written in full; the two-handed version keeps the "magical" flag, and both blades have 1d10 damage and 14 strength.
 - **#32**: 145 was missing from the list, so every value from there on was one step (2%) too low.
@@ -32,7 +33,7 @@ Based on upstream `2a9bdef` (2026-05-30). Component numbers are unchanged.
 - **#41 Trap Activation**: no longer resets lock difficulties and secret doors.
 - **#43**: spells with several abilities are patched once.
 - **#44 Thief Stronghold**: the gold left with Jariel is now spent (it was endless), exact amounts are enough, deposits need the gold, chapters are right on EET.
-- **#49 XP Progression**: levels 1-20 are left alone (IWD:EE druids were changed from level 15); druids are no longer turned into a second CLERIC row.
+- **#49 XP Progression**: levels 1-20 are left alone (IWD:EE druids were changed from level 15); druids are no longer turned into a second CLERIC row. Levels missing from the original table are filled with an unreachable value instead of -1.
 - **#51 Persistent Visuals**: only removes glows from spells where they last at least 300 seconds.
 
 ### Documentation
